@@ -103,3 +103,9 @@ Die römische Rennbahn hat eine Mittelmauer und zwei bewegte Pferdegespanne.
 Nahe dem Forum steht Gaius Julius Cäsar als ansprechbare Figur.
 Die Minikarte erscheint vergrößert oben links. Musik läuft über MP3-Dateien
 in assets/, sobald der Schalter betätigt wird. Das Paket enthält sie bereits.
+
+4.7 – Längere Musikschleifen
+Die vier Epochen haben 40 bis 60 Sekunden lange Stücke mit mehreren
+Abschnitten. Das Hallenthema behält sein Arrangement. Im Web-Audio-Modus
+liegen die Wiederholungsmarken innerhalb der Audiodatei. Beim Wechsel der
+Station werden die Stücke sanft überblendet.
