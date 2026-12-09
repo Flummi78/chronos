@@ -81,3 +81,16 @@ auch für frühere Spielstände, die den passenden Fortschritt enthalten.
 Über „Laufen: aus/an“ neben den übrigen Spielaktionen oder die Taste R
 lässt sich ein rund 65 Prozent höheres Bewegungstempo ein- und ausschalten.
 Der Modus funktioniert mit Joystick, Steuerkreuz und Tastatur.
+
+4.5 – Musik, Kamerafahrten und Steinzeittiere
+Die Weltportale führen zu einer kurzen Panoramafahrt mit Einführungstext.
+„Welt erkunden“ endet am regulären Einstieg. Ist reduzierte Bewegung
+aktiviert, erscheint eine feste Panoramaansicht mit demselben Text.
+„Musik aus/an“ ist auch in Aufgabenfenstern sichtbar. Beim Start ist
+die Musik aus. Die Instrumentalmotive entstehen im Browser und sind
+von der jeweiligen Epoche inspiriert.
+Himmel, Licht und Materialwirkung wurden überarbeitet. Im WebGL-Modus
+erhalten Flüsse bewegte Lichtreflexe und die Hallenportale farbige Lichtzonen.
+Wisent, Höhlenbär, Höhlenlöwe und Riesenhirsch laufen als untersuchbare
+Tiermodelle in der Steinzeitwelt. Jeder Tierlernort enthält eine Illustration,
+einen deutschen Sachtext und Schreibaufgaben. Das Druckblatt ist separat.
