@@ -1,26 +1,65 @@
-CHRONOS 3.6 – Lernstationen und Höhlenkamera
+CHRONOS 4.0 – Stadt, Land und Lernatelier
 
 GitHub-Test
-ZIP entpacken und alle Dateien ins Hauptverzeichnis von Chronostest hochladen.
-Gleichnamige Dateien ersetzen. Bilder und JavaScript gehören neben index.html.
-Nach Veröffentlichung: https://flummi78.github.io/Chronostest/?v=3.6
+ZIP entpacken und alle Dateien ins Hauptverzeichnis von Chronostest laden.
+Dateien gleichen Namens ersetzen. JavaScript und JPGs gehören neben index.html.
+Nach Veröffentlichung: https://flummi78.github.io/Chronostest/?v=4.0
+In der Halle der Zeit das Portal „Mittelalter“ betreten.
 
-Figuren
-Drei weibliche und drei männliche Zeitreisefiguren mit Vorschau.
-Das Modell und die Kleidung reisen in jede Welt mit. Im Menü „Figur / Grafik“
-kann die Figur neu gewählt werden. Das bestehende CHRONOS-JSON-Format
-speichert zusätzlich die Figuren-ID. Ältere Spielstände ohne diese ID erhalten
-eine 1920er-Figur passend zur bisherigen Auswahl.
-Vorlage für die Stilmerkmale der 1920er:
-https://fashionhistory.fitnyc.edu/1920-1929/
+Unterricht
+Die Modellwelt orientiert sich am niedersächsischen Kerncurriculum Geschichte
+für die Hauptschule, Jahrgänge 5/6, „Leben im Mittelalter“, S. 22:
+https://cuvo.nibis.de/index.php?p=download&upload=191#page=22
 
-Steinzeit und Rom
-Schnee, Hügel, Nadelwald, lichte Laubwälder und ein Gebirgszug bilden die
-Steinzeitlandschaft. „Das alltägliche Leben“ führt in die Bilderhöhle.
-Im Lernort „Neandertaler“ öffnet „Felsunterstand betreten“ den zweiten Innenraum.
-Beide haben eine geschlossene Raumhülle und Kamera-Begrenzungen.
-Am römischen Legionslager marschiert eine kleine Gruppe auf und ab.
+Acht Pflichtlernorte behandeln Stadtgründung, Markt, Zunft, Stadtrat,
+Grundherrschaft, Kirche und Klerus, Lehnswesen und die Folgen einer Belagerung.
+Quellen stammen aus unterschiedlichen Regionen und Jahrhunderten. Sie sind mit
+Herkunft und Datierung gekennzeichnet. Die begehbare Welt ist ein norddeutscher
+Modellraum um 1400. Die Texte und Modellantworten sind auf Deutsch.
 
-3.6 öffnet jedes Lernfenster oben. Die Tierdossiers haben eigene deutsche
-Sachquellen. Die Tiermodelle blockieren den Weg und halten bei Annäherung an.
-Beim Höhlenausgang bleibt die Kamera vor dem Fels.
+Route
+Die Erkundung beginnt in der Stadt. Durch das nördliche Stadttor und über die
+Brücke gelangt man zu Hof, Kloster und Burg. Der Burgsaal ist über „Burg betreten“
+erreichbar. Ein Lichtstrahl markiert einen abgeschlossenen Lernort.
+
+Abschluss und Spielstand
+An jedem Lernort die Wissensfrage lösen, den Schreibauftrag bearbeiten und die
+Antwort mit der Musterlösung vergleichen. Anschließend den Abschluss bestätigen.
+Nach allen acht Stationen wird der Prüfungspfad zugänglich. Jede richtige
+Antwort hebt ein Gitter. Hinter dem letzten Tor wartet der Mittelalter-Pokal.
+Das bisherige JSON-Spielstandformat unterstützt zusätzlich die neue Welt.
+
+3.8 – Römische Welt
+Alle acht römischen Lernstationen haben eine beschriftete Schaugrafik,
+eine aufklappbare Animation, einen Bildauftrag und einen Lösungshinweis.
+Fotos der Kapitolinischen Wölfin und der Saalburg sind im Paket enthalten.
+Die Quellen- und Lizenznachweise stehen in den Lernstationen.
+Die Rom-Welt rendert entfernte Bäume vereinfacht und zeigt mehr Uferlandschaft,
+Baumgruppen, Straßenmobiliar, Brunnen, Amphoren und bewirtschaftete Flächen.
+
+3.9 – Lernatelier
+Die drei PDFs stehen in den Lernfenstern unter „Arbeitsblätter zum Ausdrucken“
+und im Menü „Spielstand / Pokale“ bereit. Der Ordner arbeitsblaetter/ muss beim
+Hochladen seine Struktur behalten. Die A4-Hefte enthalten pro Hauptstation ein
+Blatt. Basis bietet Wortbanken und Satzanfänge, Standard enthält Material und
+Wissensfragen, Vertiefung gewichtet Quellenvergleich und begründete Urteile.
+
+Freiwillige Entdecker-Orte
+Steinzeit: Spurenhöhle – für Entdecker
+Römisches Reich: Roms Spurenschatz – für Entdecker
+Mittelalter: Zeitwerkstatt – für Entdecker
+Öffne am Eingang „Untersuchen“ und gehe im Innenraum zum Arbeitstisch.
+Die Entdecker-Orte sind Zusatzstationen und zählen für den Prüfungspfad nicht mit.
+
+In Weimar folgen zwei Fuhrwerke dem Straßenrundkurs. Entfernte Häuserzeilen
+und auslaufende Straßen bilden die bebaute Stadtkulisse.
+
+4.0 – Mittelalter: Stadt und Umland
+Die Stadt umfasst zusätzliche Viertel und Ausgänge im Süden, Osten und Westen.
+Wälder, Felder, Auen und Hügel setzen die Landschaft über die unsichtbare
+Spielgrenze hinaus fort. Die Belagerungsstation zeigt ein detaillierteres
+unbewegliches Trebuchet-Modell.
+Alle acht Mittelalterstationen enthalten Sachtexte in einfacher Sprache mit
+nummerierten Worterklärungen. Originalquellen stehen in aufklappbaren Bereichen.
+Die drei PDF-Hefte zum Ausdruck liegen im Ordner arbeitsblaetter/.
+Diesen Ordner mit hochladen, damit die Links innerhalb des Spiels funktionieren.
