@@ -140,7 +140,7 @@ function createChronosMusic(button){
   async function play(){
     const id=++attempt;
     controller?.abort();
-    const url='assets/'+file+'?v=4.7';
+    const url='assets/'+file+'?v=4.8';
     const key=world;
     try{
       if(nativeOnly){
