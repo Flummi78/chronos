@@ -1,6 +1,12 @@
+const weimarClassMode=new URLSearchParams(window.location?.search).get('welt')==='weimar';
+let classroomStartPending=weimarClassMode;
 
-const C=document.querySelector('#c'),g=C.getContext('2d'),O=document.querySelector('#overlay');let P=document.querySelector('#panel');let playerName="",quality=1.3,gait=0;let jx=0,jy=0,jid=null,heading=0;let W,H,F,px=0,pz=0,yaw=0,walk=0,keys={},faces=[],markers=[],done=new Set(),last=0;let sites=[{x:-9,z:13,n:'Rathaus',year:'9. November 1918',color:'#b9a17c',text:'Deutschland war bis 1918 ein Kaiserreich. Im November 1918 dankte der Kaiser ab. Philipp Scheidemann rief die Republik aus. Nun sollte die politische Macht vom Volk ausgehen. 1919 erhielt die Weimarer Republik eine Verfassung.',material:'Vergleich: Kaiserreich – erblicher Kaiser; Republik – gewählte Volksvertretung und gewählter Reichspräsident.',q:'Was änderte sich 1918?',a:['Deutschland wurde eine Republik.','Der Kaiser erhielt mehr Macht.','Deutschland wurde eine Kolonie.'],correct:0,task:'Erkläre den Unterschied zwischen Kaiserreich und Republik.'},{x:9,z:13,n:'Bahnhof',year:'11. November 1918',color:'#a9a69a',text:'Nach mehr als vier Jahren Krieg war Deutschland militärisch erschöpft. Am 11. November 1918 trat der Waffenstillstand in Kraft. Soldaten kehrten heim. Viele Familien trauerten um Angehörige.',material:'Zeitleiste: 1914 Kriegsbeginn → November 1918 Waffenstillstand → Juni 1919 Friedensvertrag.',q:'Was beendete im November 1918 die Kämpfe?',a:['Die neue Währung','Der Waffenstillstand','Die Reichstagswahl'],correct:1,task:'Nenne zwei Folgen des Krieges für die Bevölkerung.'},{x:-12,z:-5,n:'Zeitungskiosk',year:'28. Juni 1919',color:'#8d9b85',text:'Deutschland musste den Versailler Vertrag unterzeichnen. Es verlor Gebiete, musste seine Armee stark verkleinern und Reparationsleistungen erbringen. Viele Menschen empfanden den Vertrag als ungerecht. Gegner der Republik nutzten diese Stimmung aus.',material:'Vertragsbedingungen (Zusammenfassung): Gebietsverluste, Begrenzung des Heeres auf 100.000 Mann, Reparationspflicht.',q:'Welche Bedingung gehörte zum Vertrag?',a:['Vergrößerung des Heeres','Abschaffung Frankreichs','Verkleinerung des deutschen Heeres'],correct:2,task:'Erkläre, warum Gegner der Republik den Vertrag für ihre Propaganda nutzten.'},{x:12,z:-5,n:'Versammlungshaus',year:'1920–1923',color:'#ad806b',text:'Die junge Demokratie hatte viele Gegner. 1920 scheiterte der Kapp-Putsch unter anderem am Generalstreik. 1923 scheiterte der Hitlerputsch in München. Politische Gewalt bedrohte die Republik.',material:'Begriff: Putsch – Versuch, die politische Macht gewaltsam zu übernehmen. Generalstreik – gemeinsame Arbeitsniederlegung vieler Berufsgruppen.',q:'Was ist ein Putsch?',a:['Eine friedliche Wahl','Ein gewaltsamer Versuch der Machtübernahme','Eine neue Währung'],correct:1,task:'Erkläre, weshalb ein Putsch die Demokratie gefährdet.'},{x:0,z:-15,n:'Bäckerei',year:'1923',color:'#c6ad83',text:'1923 verlor das Geld in Deutschland rasend schnell an Wert. Die Besetzung des Ruhrgebiets und die Finanzierung des passiven Widerstands verschärften die Krise. Im November 1923 stabilisierte die Rentenmark die Währung.',material:'Modellbeispiel (keine historischen Originalpreise): Ein Brot kostet morgens 1 Million Mark, später 2 Millionen. Der Lohn bleibt gleich.',q:'Was bedeutet Inflation?',a:['Geld verliert an Kaufkraft.','Geld wird automatisch wertvoller.','Alle Preise bleiben gleich.'],correct:0,task:'Erkläre am Brotbeispiel, warum die Inflation für Familien ein Problem war.'}];
-const extra=[["Im Herbst 1918 war die militärische Niederlage absehbar. Matrosen verweigerten Befehle; Arbeiter- und Soldatenräte entstanden. Am 9. November verkündete Reichskanzler Max von Baden die Abdankung des Kaisers. Philipp Scheidemann rief die Republik aus, Karl Liebknecht wenig später eine sozialistische Republik. Im Januar 1919 wurde die Nationalversammlung gewählt. Erstmals durften Frauen reichsweit wählen und gewählt werden. Die Verfassung vom August 1919 garantierte Grundrechte, gab aber auch dem Reichspräsidenten weitreichende Befugnisse.", "<table><tr><th>Kaiserreich</th><th>Republik</th></tr><tr><td>Kaiser durch Erbfolge</td><td>Reichspräsident durch Wahl</td></tr><tr><td>Reichskanzler vom Kaiser ernannt</td><td>Regierung benötigt Vertrauen des Reichstags</td></tr><tr><td>Reichstagswahl nur für Männer</td><td>Wahlrecht auch für Frauen</td></tr></table>", ["Gib drei Veränderungen von 1918/19 wieder.", "Erkläre, weshalb das Frauenwahlrecht ein demokratischer Fortschritt war.", "Beurteile, ob eine Verfassung allein eine Demokratie schützen kann."]], ["Der Krieg hatte Millionen Menschen das Leben gekostet. Blockade, Mangel und die Umstellung der Wirtschaft auf Rüstung belasteten die Zivilbevölkerung. Im Herbst 1918 drängte die militärische Führung auf einen Waffenstillstand. Dieser trat am 11. November in Kraft. Heimkehrende Soldaten mussten Arbeit und Unterkunft finden; viele waren verletzt oder seelisch belastet. Die spätere Dolchstoßlegende behauptete fälschlich, das Heer sei durch Verrat in der Heimat besiegt worden. Sie lenkte von der militärischen Niederlage ab.", "<p><b>Fiktive Perspektive eines Heimkehrers (keine Originalquelle):</b> Ich bin wieder zu Hause, aber meine alte Arbeitsstelle gibt es nicht mehr. Meine Familie hat wenig zu essen. Wir hoffen auf Frieden.</p>", ["Nenne drei Belastungen der Bevölkerung.", "Erkläre den Unterschied zwischen Waffenstillstand und Friedensvertrag.", "Erkläre, warum die Dolchstoßlegende die Republik belastete."]], ["Die Siegermächte bestimmten die Bedingungen des Friedens weitgehend ohne deutsche Mitwirkung. Deutschland verlor unter anderem Elsass-Lothringen und seine Kolonien. Das Heer wurde auf 100.000 Mann begrenzt. Artikel 231 begründete die Verantwortung Deutschlands und seiner Verbündeten für Kriegsschäden; er diente als Grundlage für Reparationen. Viele Deutsche empfanden ihn als moralische Schuldzuweisung. Die Höhe der Reparationsforderungen wurde erst 1921 festgelegt. Gegner der Demokratie machten die neue Regierung für den Vertrag verantwortlich.", "<p><b>Vertragsauszug in sinngemäßer Zusammenfassung:</b> Art. 159–160: Begrenzung der Streitkräfte. Art. 231: Verantwortung für Kriegsschäden. Art. 232: Entschädigung für bestimmte Schäden.</p>", ["Nenne vier Vertragsbedingungen.", "Erkläre, weshalb die Siegermächte Sicherheitsgarantien wollten.", "Beurteile aus deutscher und französischer Perspektive die Bedingungen des Vertrags."]], ["Die Republik wurde von unterschiedlichen politischen Lagern bekämpft. Im März 1920 versuchten Kapp und Lüttwitz die Regierung zu stürzen. Ein Generalstreik trug zum Scheitern bei. Politische Morde, darunter an Außenminister Walther Rathenau 1922, erschütterten das Land. Im Januar 1923 besetzten französische und belgische Truppen das Ruhrgebiet wegen ausstehender Reparationsleistungen. Im November 1923 scheiterte der Hitlerputsch in München. Die Republik überstand diese Krisen, blieb aber verwundbar.", "<p><b>Zeitleiste:</b> 1920 Kapp-Putsch → 1922 Mord an Rathenau → 1923 Ruhrbesetzung und Hitlerputsch.</p>", ["Ordne die Ereignisse zeitlich und erkläre zwei davon.", "Erkläre, wie ein Generalstreik einen Putsch erschweren kann.", "Beurteile, warum demokratische Beteiligung und Rechtsstaatlichkeit wichtig sind."]], ["Schon während des Krieges hatte der Staat hohe Schulden aufgenommen. 1923 verschärften Ruhrbesetzung und passiver Widerstand die Finanzkrise: Der Staat unterstützte streikende Arbeiter und finanzierte Ausgaben auch durch Geldschöpfung. Das Vertrauen in die Mark sank. Preise stiegen immer schneller; Ersparnisse verloren ihren Wert. Menschen mit Sachwerten oder bestimmten Schulden konnten dagegen profitieren. Im November 1923 wurde die Rentenmark eingeführt: Eine Rentenmark entsprach einer Billion Papiermark.", "<table><tr><th>Modellrechnung</th><th>Brotpreis</th><th>Lohn</th></tr><tr><td>Morgens</td><td>1 Mio. Mark</td><td>4 Mio. Mark</td></tr><tr><td>Abends</td><td>2 Mio. Mark</td><td>4 Mio. Mark</td></tr></table><p>Erfundene Beispielwerte, keine historischen Originalpreise.</p>", ["Berechne, wie viele Brote man morgens und abends kaufen kann.", "Erkläre den Zusammenhang zwischen Geldentwertung und Kaufkraft.", "Vergleiche die Lage einer Familie mit Ersparnissen und einer Person mit Sachwerten."]]]; sites.forEach((s,i)=>s.extra=extra[i]);
+function portalIsOpen(site){
+  return site.n==='Weimarer Republik'||(!weimarClassMode&&
+    ['Römisches Reich','Die Steinzeit','Mittelalter'].includes(site.n));
+}
+
+const C=document.querySelector('#c'),g=C.getContext('2d'),O=document.querySelector('#overlay');let P=document.querySelector('#panel');let playerName="",quality=1.3,gait=0;let jx=0,jy=0,jid=null,heading=0;let W,H,F,px=0,pz=0,yaw=0,walk=0,keys={},faces=[],markers=[],done=new Set(),last=0;let sites=weimarSites;
 const romanSites=[{"n": "Palatin", "x": -45, "z": 42, "year": "753 v. Chr. – Überlieferung", "color": "#c4a47b", "text": "Die Sage erzählt, dass Romulus und Remus von einer Wölfin gesäugt wurden. Romulus soll Rom 753 v. Chr. gegründet haben. Archäologen fanden auf dem Palatin Spuren früher Hütten und Siedlungen aus der frühen Eisenzeit. Diese belegen menschliche Besiedlung, nicht die Geschichte der Zwillinge. Rom entstand wahrscheinlich allmählich aus mehreren Siedlungen.", "material": "Sage: Wölfin und Zwillinge. Sachquelle: Pfostenlöcher und Keramik.", "q": "Was belegen Hüttenreste?", "a": ["Die Existenz früher Siedlungen", "Die Wölfin", "Das genaue Gründungsdatum"], "correct": 0, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Gib die Sage in eigenen Worten wieder.", "Erkläre den Unterschied zwischen Sage und archäologischem Befund.", "Beurteile, warum eine Gründungssage für die Römer wichtig sein konnte."]], "icon": "🐺"}, {"n": "Forum Romanum", "x": -14, "z": 15, "year": "509 v. Chr. – 117 n. Chr.", "color": "#d9c6a1", "text": "Rom war zunächst eine Stadt in Italien. In der Republik eroberte es große Teile Italiens und nach den Punischen Kriegen Gebiete rund um das Mittelmeer. Augustus begründete 27 v. Chr. die Kaiserzeit. Unter Trajan erreichte das Reich 117 n. Chr. seine größte Ausdehnung. Es umfasste Gebiete in Europa, Nordafrika und Westasien.", "material": "Zeitleiste: 509 v. Chr. traditioneller Beginn der Republik; 146 v. Chr. Zerstörung Karthagos; 27 v. Chr. Augustus; 117 n. Chr. größte Ausdehnung.", "q": "Unter welchem Kaiser erreichte das Reich seine größte Ausdehnung?", "a": ["Augustus", "Trajan", "Romulus"], "correct": 1, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Ordne die vier Daten zeitlich.", "Beschreibe die Ausdehnung des Reiches in drei Phasen.", "Erkläre, warum Straßen und Schiffe für ein großes Reich wichtig waren."]], "icon": "🗺️"}, {"n": "Legionslager", "x": 48, "z": 42, "year": "Kaiserzeit", "color": "#b9a17c", "text": "Eine Legion umfasste in der frühen Kaiserzeit ungefähr 5.000 Soldaten, wobei die tatsächliche Stärke schwankte. Legionen bestanden aus kleineren Einheiten, darunter Kohorten und Zenturien. Hilfstruppen ergänzten die Legionen, etwa durch Reiterei. Soldaten bauten auch Straßen, Lager und Befestigungen.", "material": "Organisation: Legion → Kohorten → Zenturien. Zenturionen führten Zenturien.", "q": "Welche Aufgabe hatten Soldaten außer dem Kämpfen?", "a": ["Straßen bauen", "Kaiser wählen", "Nur Handel treiben"], "correct": 0, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Beschreibe die Organisation einer Legion.", "Nenne drei Aufgaben der Armee.", "Erkläre, warum Organisation für das Reich wichtig war."]], "icon": "🏕️"}, {"n": "Übungsplatz", "x": 52, "z": 12, "year": "Frühe Kaiserzeit", "color": "#b98d65", "text": "Legionäre trainierten regelmäßig, marschierten und hielten ihre Ausrüstung instand. Typische Ausrüstung waren Helm, Schild, Schwert und Wurfspeer. Rüstungen unterschieden sich nach Zeit und Einheit: Kettenpanzer und Schienenpanzer waren verbreitet. Der Dienst dauerte in der Kaiserzeit häufig rund 25 Jahre.", "material": "Ausrüstung: Helm – Schutz des Kopfes; Schild – Schutz des Körpers; Sandalen – Marschieren.", "q": "Welche Aussage stimmt?", "a": ["Alle trugen immer dieselbe Rüstung", "Ausrüstung änderte sich mit der Zeit", "Soldaten trainierten nie"], "correct": 1, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Beschreibe drei Ausrüstungsstücke und ihre Funktion.", "Erkläre, warum regelmäßiges Training wichtig war.", "Vergleiche den Alltag eines Legionärs mit deinem Alltag."]], "icon": "🛡️"}, {"n": "Stadtviertel", "x": -48, "z": -8, "year": "Römische Kaiserzeit", "color": "#d2ad85", "text": "Viele Menschen wohnten in mehrstöckigen Mietshäusern (insulae). Wohlhabende Familien konnten ein Stadthaus (domus) besitzen. Thermen waren Badeanlagen und Treffpunkte. Auf Märkten wurden Lebensmittel und Waren verkauft. Versklavte Menschen mussten in vielen Bereichen arbeiten und hatten keine persönliche Freiheit.", "material": "Vergleich: insula – Mietshaus; domus – Stadthaus; thermae – öffentliche Badeanlage.", "q": "Was war eine insula?", "a": ["Ein Mietshaus", "Ein Legionslager", "Ein Bauernhof"], "correct": 0, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Vergleiche insula und domus.", "Erkläre die Bedeutung der Thermen.", "Beschreibe Unterschiede zwischen freien und versklavten Menschen."]], "icon": "🏛️"}, {"n": "Villa rustica", "x": -40, "z": -42, "year": "Römische Kaiserzeit", "color": "#c5a06f", "text": "Auf dem Land erzeugten Bauern Getreide, Gemüse, Wein und andere Lebensmittel. Eine villa rustica war ein landwirtschaftlicher Gutshof mit Wohn- und Wirtschaftsgebäuden. Je nach Region arbeiteten dort freie Pächter, Lohnarbeiter und versklavte Menschen. Überschüsse konnten in Städten verkauft werden.", "material": "Wirtschaftskette: Feld → Ernte → Lager → Markt.", "q": "Wozu diente eine villa rustica?", "a": ["Als Gutshof", "Als Theater", "Als Stadtmauer"], "correct": 0, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Beschreibe den Weg des Getreides zum Markt.", "Vergleiche Stadt- und Landleben.", "Erkläre, warum Städte vom Land abhängig waren."]], "icon": "🌾"}, {"n": "Limes", "x": 48, "z": -35, "year": "1.–3. Jahrhundert n. Chr.", "color": "#a58b68", "text": "Der obergermanisch-raetische Limes bestand aus Wachtürmen, Kastellen und je nach Abschnitt Palisaden, Gräben oder Mauern. Er kontrollierte die Grenze und den Verkehr. Römer und verschiedene germanische Gruppen handelten miteinander, dienten in römischen Truppen oder gerieten in Konflikte. 9 n. Chr. wurden drei römische Legionen unter Varus besiegt; Kalkriese gilt als wichtiger Fundort im Zusammenhang mit der Schlacht.", "material": "Grenze: Kontrolle, Handel, Begegnung und Konflikt. Germanen waren keine einheitliche Nation.", "q": "Welche Aussage ist richtig?", "a": ["Es gab nur Krieg", "Es gab auch Handel und Austausch", "Alle Germanen gehörten einem Staat an"], "correct": 1, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Nenne zwei Aufgaben des Limes.", "Erkläre, warum die Grenze nicht nur eine Trennlinie war.", "Beschreibe, was archäologische Funde in Kalkriese zur Forschung beitragen können."]], "icon": "🗼"}, {"n": "Gallisches Dorf", "x": 12, "z": -48, "year": "50 v. Chr. – Comicwelt", "color": "#bba16c", "text": "Asterix und Obelix sind erfundene Comicfiguren von René Goscinny und Albert Uderzo. Julius Caesar und die Eroberung Galliens 58–50 v. Chr. sind historisch belegt. Gallische Siedlungen, Druiden und römische Lager gab es tatsächlich. Zaubertrank, übermenschliche Kräfte und das unbesiegbare Dorf sind Erfindungen. Die Comics spielen mit modernen Klischees.", "material": "Historisch: Caesar, Gallien, römische Lager. Erfunden: Zaubertrank und die Hauptfiguren.", "q": "Was ist historisch belegt?", "a": ["Zaubertrank", "Obelix", "Caesars Gallischer Krieg"], "correct": 2, "task": "Formuliere einen Merksatz zum Lernort.", "extra": ["Unterscheide historische Erkenntnisse von der vereinfachten Darstellung in dieser Spielwelt.", "", ["Erstelle eine Tabelle: historisch belegt / erfunden.", "Erkläre, warum ein Comic keine zuverlässige historische Quelle für die Antike ist.", "Beurteile, ob man trotzdem mit Comics Geschichte lernen kann."]], "icon": "📜"}] .concat([
   {n:'Circus Maximus',x:29,z:-9.1,height:2.55,year:'Römische Republik und Kaiserzeit',color:'#cfb48a',
    text:'Im Circus Maximus fanden Roms große Wagenrennen statt. Auf beiden Seiten der langgestreckten Bahn saßen Zuschauer. Die Gespanne fuhren um die Spina, eine Trennmauer in der Mitte. An ihren Enden mussten die Fahrer eng wenden. Vom Geländer aus kannst du zwei Gespanne verfolgen.',
@@ -12,20 +18,37 @@ const romanSites=[{"n": "Palatin", "x": -45, "z": 42, "year": "753 v. Chr. – �
    text:'Ich heiße Gaius Julius Cäsar. Als Feldherr eroberte ich Gallien für Rom. Später kämpfte ich im Bürgerkrieg gegen politische Gegner. Im Jahr 44 v. Chr. trug ich den Titel Diktator auf Lebenszeit.',
    material:'Das Gespräch ist für das Spiel geschrieben. Die Bauwerke und Figuren dieser Spielwelt stammen aus verschiedenen Zeiten. Cäsar ließ den Circus in der späten Republik ausbauen.',
    task:'Stell dir vor, du lebst in Rom. Welche Frage würdest du Cäsar zu seiner Macht stellen? Begründe, warum sie dir wichtig ist.'}
-]); let roman=false;const romanDone=new Set(),romanVisited=new Set();let weimarDone;const weimarSites=sites;let hall=true;const portals=[['Altes Ägypten',-7,17,'#e8b64e'],['Römisches Reich',7,17,'#e45d4e'],['Mittelalter',17,7,'#a78be9'],['Industrialisierung',17,-7,'#e58b43'],['Erster Weltkrieg',7,-17,'#8eae65'],['Weimarer Republik',-7,-17,'#52d7ce'],['Nationalsozialismus',-17,-7,'#a5a9c5'],['Geteiltes Deutschland',-17,7,'#649fe9']].map(([n,x,z,color])=>({n,x,z,color}));sites=portals;
+]); let roman=false;const romanDone=new Set(),romanVisited=new Set();let weimarDone;let hall=true;const portals=[['Altes Ägypten',-7,17,'#e8b64e'],['Römisches Reich',7,17,'#e45d4e'],['Mittelalter',17,7,'#a78be9'],['Industrialisierung',17,-7,'#e58b43'],['Erster Weltkrieg',7,-17,'#8eae65'],['Weimarer Republik',-7,-17,'#52d7ce'],['Nationalsozialismus',-17,-7,'#a5a9c5'],['Geteiltes Deutschland',-17,7,'#649fe9']].map(([n,x,z,color])=>({n,x,z,color}));sites=portals;
 const discoveries=[
- {n:'Gustav Stresemann',x:7,z:24,kind:'person',year:'Herbst 1923',text:'Ich bin Gustav Stresemann. Im August 1923 wurde ich Reichskanzler. Im September beendete meine Regierung den passiven Widerstand im Ruhrgebiet. Die Stabilisierung der Währung war eine zentrale Aufgabe.',background:'Stresemann war von August bis November 1923 Reichskanzler und danach bis 1929 Außenminister. Die Worte dieser Spielfigur sind ein erfundener, historisch orientierter Dialog, kein Originalzitat.',task:'Erkläre, weshalb die Beendigung des passiven Widerstands zur Stabilisierung beitragen konnte.'},
- {n:'Litfaßsäule',x:-8,z:23,kind:'poster',year:'1919',text:'Wahlplakate warben um Stimmen. Bei der Wahl zur Nationalversammlung im Januar 1919 durften erstmals auch Frauen reichsweit wählen.',task:'Entwirf im Heft einen kurzen demokratischen Wahlaufruf.'},
- {n:'Geldkiste',x:18,z:-21,kind:'crate',year:'1923',text:'Immer größere Mengen Papiergeld waren nötig, um Waren zu kaufen. Eine Rentenmark entsprach im November 1923 einer Billion Papiermark.',task:'Erkläre, weshalb viele Geldscheine nicht automatisch großen Wohlstand bedeuteten.'},
- {n:'Reisekoffer',x:-19,z:16,kind:'case',year:'1918',text:'Heimkehrende Soldaten mussten nach dem Krieg oft neue Arbeit und Unterkunft finden. Der Koffer ist ein nachgebildeter Alltagsgegenstand, keine Originalquelle.',task:'Nenne zwei Herausforderungen für Heimkehrer.'},
- {n:'Zeitungsständer',x:22,z:5,kind:'poster',year:'1922',text:'Der Mord an Außenminister Walther Rathenau im Juni 1922 zeigte die Bedrohung der Republik durch politische Gewalt.',task:'Erkläre, warum politische Gewalt eine Demokratie gefährdet.'}];
-weimarSites.push(...discoveries); const coords=[[-14,15],[-48,48],[20,12],[48,42],[48,-35],[42,36],[-16,22],[53,-30],[-43,43],[45,48]]; weimarSites.forEach((v,i)=>{[v.x,v.z]=coords[i]}); let visited=new Set();const weimarVisited=visited;weimarDone=done;const explored=new Set();
-function prop(s){let x=s.x,z=s.z;if(s.kind==='person'){citizen(x,z,'#444950',0,true);}else if(s.kind==='poster'){box(x,0,z,1.1,.2,1.1,'#615c51');box(x,.2,z,.85,2.5,.85,'#b8a78a');box(x,.75,z+.45,.76,1.45,.04,'#e8d6ac');box(x,1.75,z+.48,.65,.25,.04,'#8e3f36');box(x,2.7,z,1.1,.15,1.1,'#635b4b');}else{box(x,0,z,1.1,.65,.65,'#795638');box(x,.15,z+.34,.95,.08,.04,'#c5a36d');box(x,.55,z,.15,.2,.3,'#493a2e');}}
+  {n:'Gustav Stresemann',kind:'person',year:'Herbst 1923',
+    text:'Ich heiße Gustav Stresemann. 1923 war ich für einige Monate Reichskanzler, also Regierungschef. Im Ruhrgebiet legten viele Menschen aus Protest gegen die Besetzung die Arbeit nieder. Der Staat zahlte ihnen Unterstützung. Das kostete viel Geld. Im September beendete meine Regierung diesen Protest. Die Figur spricht einen für das Spiel geschriebenen Text.',
+    task:'Erkläre mit dem Text, warum der Staat weniger Geld ausgeben musste, nachdem der Protest beendet war.',
+    sample:['Der Staat musste die Menschen, die wegen des Protests die Arbeit niedergelegt hatten, nicht mehr dafür bezahlen.']},
+  {n:'Litfaßsäule',height:4.25,kind:'poster',year:'1919',
+    text:'An Litfaßsäulen wurden Plakate aufgehängt. Wahlplakate sollten Menschen dazu bewegen, ihre Stimme abzugeben. Bei der Wahl zur Nationalversammlung im Januar 1919 konnten in Deutschland erstmals auch Frauen reichsweit wählen und gewählt werden.',
+    task:'Schreibe einen kurzen Wahlaufruf aus dem Jahr 1919. Sprich darin auch Frauen als neue Wählerinnen an.',
+    sample:['Zum Beispiel: „Frauen und Männer, nutzt eure Stimme! Geht am 19. Januar zur Wahl.“']},
+  {n:'Geldkiste',kind:'crate',year:'1923',
+    text:'Während der Inflation stiegen die Preise schneller, als Menschen neues Geld bekamen. Die Zahl auf dem Schein sagt, wie viele Mark darauf stehen. Was man damit kaufen konnte, hing vom Preis ab.',
+    task:'Erkläre in einem Satz, warum eine Kiste voller Geldscheine während der Inflation kein Zeichen für Reichtum sein musste.',
+    sample:['Wenn die Preise sehr hoch sind, kann man selbst mit vielen Scheinen nur wenig kaufen.']},
+  {n:'Reisekoffer',kind:'case',year:'1918',
+    text:'Viele Soldaten kamen nach dem Krieg mit wenigen Sachen zurück. Manche waren verletzt. Einige mussten eine Wohnung oder Arbeit suchen. Der Koffer im Spiel ist eine Nachbildung.',
+    task:'Stell dir vor, du begleitest einen Heimkehrer vom Bahnhof nach Hause. Schreibe zwei Sätze darüber, welche Hilfe er brauchen könnte.',
+    sample:['Wenn er verletzt ist, braucht er ärztliche Hilfe. Vielleicht braucht er auch jemanden, der ihm bei der Arbeitssuche hilft.']},
+  {n:'Zeitungsständer',height:4.25,kind:'poster',year:'1922',
+    text:'Rechtsextreme ermordeten Außenminister Walther Rathenau im Juni 1922. Solche Gewalt konnte Menschen einschüchtern. Wer Drohungen fürchten muss, traut sich vielleicht seltener, öffentlich seine Meinung zu sagen oder ein politisches Amt zu übernehmen.',
+    task:'Wähle ein Beispiel aus dem Text und erkläre, wie Einschüchterung die politische Beteiligung erschweren kann.',
+    sample:['Wer Drohungen fürchtet, traut sich womöglich nicht mehr, sich als Kandidat oder Kandidatin aufstellen zu lassen.']}
+];
+weimarSites.push(...discoveries); const coords=[[-14,15],[-48,48],[20,12],[48,42],[48,-35],[42,36],[-16,22],[53,-30],[-43,43],[45,48]]; weimarSites.forEach((v,i)=>{[v.x,v.z]=coords[i]}); weimarSites.push(...additions); let visited=new Set();const weimarVisited=visited;weimarDone=done;const explored=new Set();
+function prop(s){if(additions.includes(s))return;let x=s.x,z=s.z;if(s.kind==='person'){citizen(x,z,'#444950');}else if(s.kind==='poster'){box(x,0,z,1.1,.2,1.1,'#615c51');box(x,.2,z,.85,2.5,.85,'#b8a78a');box(x,.75,z+.45,.76,1.45,.04,'#e8d6ac');box(x,1.75,z+.48,.65,.25,.04,'#8e3f36');box(x,2.7,z,1.1,.15,1.1,'#635b4b');}else{box(x,0,z,1.1,.65,.65,'#795638');box(x,.15,z+.34,.95,.08,.04,'#c5a36d');box(x,.55,z,.15,.2,.3,'#493a2e');}}
 
-const stoneSites=[{"n": "Die ersten Menschen", "x": -25, "z": 18, "year": "Altsteinzeit", "color": "#8c7961", "text": "Menschen entwickelten sich über Millionen Jahre in Afrika. Unsere Art Homo sapiens entstand vor ungefähr 300.000 Jahren. Menschen gingen aufrecht und lebten in Gruppen. In einer Gruppe konnten Menschen gesammelte Nahrung teilen, auf Kinder aufpassen und einander vor Gefahren warnen.", "material": "Lies den Abschnitt über das Zusammenleben. Markiere gedanklich die Beispiele für Hilfe in der Gruppe.", "q": "Warum war die Gruppe hilfreich?", "a": ["Gemeinsam Schutz und Nahrung finden", "Weil es schon Städte gab", "Weil alle allein lebten"], "correct": 0, "task": "Nenne zwei Vorteile des Zusammenlebens. Nutze dafür Beispiele aus dem Sachtext.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Vorteile des Zusammenlebens. Nutze dafür Beispiele aus dem Sachtext."]], "icon": "🪨"}, {"n": "Die ersten Werkzeuge", "x": -40, "z": 35, "year": "Altsteinzeit", "color": "#8c7961", "text": "Frühe Menschen schlugen Steine so, dass scharfe Kanten entstanden. Damit konnten sie schneiden und Holz bearbeiten. Auch Holz und Knochen wurden genutzt.", "material": "Vergleiche in der Zeichnung die breite Fläche des Faustkeils und die dünne Schneide des Abschlags.", "q": "Wozu diente eine scharfe Steinkante?", "a": ["Zum Schreiben am Computer", "Zum Schneiden", "Zum Pflügen mit Traktoren"], "correct": 1, "task": "Nenne ein Werkzeug aus der Zeichnung. Beschreibe, wie seine Kante aussieht und wozu sie dienen konnte.", "extra": ["Beim Bearbeiten eines Steinkerns lösen sich flache Stücke. Man nennt sie Abschläge. Bearbeitungsspuren sind in der Zeichnung als einzelne Flächen am Stein sichtbar.", "", ["Nenne ein Werkzeug aus der Zeichnung. Beschreibe, wie seine Kante aussieht und wozu sie dienen konnte."]], "icon": "🪨"}, {"n": "Nomadentum", "x": 20, "z": 35, "year": "Altsteinzeit", "color": "#8c7961", "text": "Viele Gruppen der Altsteinzeit wechselten ihren Lagerplatz, wenn Nahrung knapp wurde oder Tiere weiterzogen. Sie nutzten Zelte, Hütten und geschützte Felsplätze. Ein leichtes Zelt konnte man abbauen und tragen. Taschen fassten Werkzeuge und Vorräte. Trockene Zweige für ein Feuer konnte die Gruppe an einem neuen Lagerplatz sammeln.", "material": "Suche am Modell das Zelt, das Gepäck und die Feuerstelle. Überlege, welche Dinge man tragen konnte.", "q": "Warum wechselten Gruppen ihren Lagerplatz?", "a": ["Wegen der Schulferien", "Wegen der Eisenbahn", "Um Nahrung zu finden"], "correct": 2, "task": "Nenne zwei Gründe, warum eine Gruppe ihren Lagerplatz wechselte.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Gründe, warum eine Gruppe ihren Lagerplatz wechselte.", "Stell dir vor, du ziehst mit deiner Gruppe weiter. Du kannst nur wenige Dinge tragen. Wähle zwei Gegenstände aus dem Modell und erkläre, warum du sie mitnimmst."]], "icon": "🪨"}, {"n": "Tiere der Steinzeit", "x": 43, "z": 42, "year": "Altsteinzeit", "color": "#8c7961", "text": "In kalten Phasen lebten in Europa Mammuts, Rentiere und Wollnashörner. In wärmeren Phasen gab es andere Tiergemeinschaften. Entdecke auf deinen Wegen auch Wisent, Höhlenbär, Höhlenlöwe und Riesenhirsch. Die Spielwelt stellt Tiere aus verschiedenen Zeiten und Lebensräumen nebeneinander.", "material": "Betrachte das Mammutmodell oben. Achte auf Ohren, Fell, Rüssel und Stoßzähne.", "q": "Welches Tier war an Kälte angepasst?", "a": ["Mammut", "Krokodil", "Papagei"], "correct": 0, "task": "Beschreibe zwei Merkmale des Mammuts. Erkläre an Fell oder Ohren, wie das Tier Wärme halten konnte.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Beschreibe zwei Merkmale des Mammuts. Erkläre an Fell oder Ohren, wie das Tier Wärme halten konnte."]], "icon": "🪨"}, {"n": "Die Jagd", "x": 45, "z": -20, "year": "Altsteinzeit", "color": "#8c7961", "text": "Jagd erforderte Wissen über Tiere, Spuren und Landschaft. Menschen nutzten je nach Zeit Holzspeere und später weitere Jagdgeräte. Jagd war gefährlich und gelang nicht immer. Bei einer gemeinsamen Jagd konnte eine Person Spuren suchen, eine andere die Tiere aus der Ferne beobachten. Frische Abdrücke konnten Hinweise auf die Richtung geben, in die die Tiere gegangen waren.", "material": "Lies das Beispiel zur gemeinsamen Jagd. Achte darauf, welche Aufgaben verschiedene Personen übernehmen.", "q": "Was half bei der Jagd?", "a": ["Spuren lesen", "Straßenlaternen", "Autos"], "correct": 0, "task": "Nenne zwei Aufgaben, die Menschen bei der gemeinsamen Jagd übernehmen konnten.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Aufgaben, die Menschen bei der gemeinsamen Jagd übernehmen konnten.", "Stell dir vor, du findest im weichen Boden frische Tierspuren. Erkläre, was du der Gruppe zeigen würdest und warum."]], "icon": "🪨"}, {"n": "Jäger und Sammler", "x": 12, "z": -35, "year": "Altsteinzeit", "color": "#8c7961", "text": "Menschen sammelten je nach Jahreszeit Beeren, Nüsse, Wurzeln und andere essbare Pflanzen. Fischfang und Jagd ergänzten die Nahrung. Im Herbst konnten Gruppen zum Beispiel Nüsse sammeln. In der kalten Jahreszeit fanden sie vielerorts weniger frische Pflanzen als im Sommer.", "material": "Lies zur Nahrung im Jahreslauf. Suche nach pflanzlichen und tierischen Beispielen.", "q": "Was sammelten Menschen?", "a": ["Plastikflaschen", "Nüsse", "Konservendosen"], "correct": 1, "task": "Nenne drei Dinge, die Menschen sammeln konnten. Nenne außerdem eine andere Möglichkeit, Nahrung zu beschaffen.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne drei Dinge, die Menschen sammeln konnten. Nenne außerdem eine andere Möglichkeit, Nahrung zu beschaffen."]], "icon": "🪨"}, {"n": "Neandertaler", "x": -42, "z": -28, "year": "Altsteinzeit", "color": "#8c7961", "text": "Neandertaler lebten in Europa und Westasien. Sie nutzten Feuer und Werkzeuge und versorgten auch verletzte Gruppenmitglieder. Vor rund 40.000 Jahren verschwanden sie als eigenständige Population. Einige ihrer Gene leben in heutigen Menschen weiter. Wer verletzt war, konnte im Lager am Feuer bleiben. Andere konnten Nahrung teilen und beim Gehen helfen.", "material": "Lies über Feuer, Werkzeuge und Hilfe für Verletzte. Suche im Felsunterstand nach der Feuerstelle und den Steinabschlägen.", "q": "Welche Aussage stimmt?", "a": ["Sie kannten keine Werkzeuge", "Sie waren Dinosaurier", "Sie nutzten Feuer"], "correct": 2, "task": "Nenne zwei Gemeinsamkeiten von Neandertalern und Homo sapiens.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Gemeinsamkeiten von Neandertalern und Homo sapiens.", "Stell dir vor, jemand aus deiner Gruppe hat sich am Bein verletzt. Beschreibe zwei Möglichkeiten, wie die Gruppe helfen könnte."]], "icon": "🪨"}, {"n": "Das alltägliche Leben", "x": -12, "z": -48, "year": "Altsteinzeit", "color": "#8c7961", "text": "Feuer spendete Wärme und Licht. Menschen fertigten Kleidung aus Tierhäuten und erzählten vermutlich Geschichten. Höhlenbilder zeigen unter anderem Tiere; ihre genaue Bedeutung ist oft unbekannt.", "material": "Beobachte die didaktische Nachbildung in der Spielwelt.", "q": "Was wissen wir über Höhlenbilder?", "a": ["Ihre Bedeutung ist immer sicher", "Viele zeigen Tiere", "Sie wurden mit Kameras gemacht"], "correct": 1, "task": "Betritt die Höhle, beschreibe die Malerei und zeichne ein eigenes Tierbild im Heft.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Betritt die Höhle, beschreibe die Malerei und zeichne ein eigenes Tierbild im Heft."]], "icon": "🪨"}, {"n": "Ötzi – der Mann aus dem Eis", "x": 48, "z": -48, "year": "Kupferzeit · um 3300 v. Chr.", "color": "#aab9bd", "text": "Ötzi lebte vor rund 5300 Jahren. 1991 wurde seine Mumie in den Alpen entdeckt. Er trug Kleidung aus Fell und Leder und hatte ein Kupferbeil, einen Bogen und Pfeile bei sich. Der Beilkopf bestand aus Kupfer. Der Stiel war aus Holz. Im Köcher konnten Pfeile getragen werden.", "material": "Zoome bei Bedarf in die Zeichnung. Suche Beil, Bogen und Köcher. Lies die Beschriftung am Beilkopf.", "q": "Was zeigt Ötzis Kupferbeil?", "a": ["Menschen kannten bereits Metall", "Ötzi lebte mit Mammuts", "Es gab schon Autos"], "correct": 0, "task": "Nenne drei Ausrüstungsstücke aus der großen Abbildung.", "extra": ["Ötzi lebte viel später als die Menschen der Altsteinzeit. In seiner Zeit gab es bereits Ackerbau und Viehzucht.", "", ["Nenne drei Ausrüstungsstücke aus der großen Abbildung.", "Beschreibe, aus welchen Materialien das Beil bestand. Nutze die Beschriftung in der Zeichnung."]], "icon": "🪓"}]; const stoneDone=new Set(),stoneVisited=new Set(); let stone=false; portals.unshift({n:"Die Steinzeit",x:0,z:17,color:"#d6a65c"}); function count(){return sites.filter(s=>!s.kind).length} let cave=false; function switchWorld(toHall,toRome=false,toStone=false,toMedieval=false){resetCamera();discoveryInside=false;medieval=!toHall&&toMedieval;castleInside=false;examMode=false;document.querySelector("#exam").hidden=toHall;hall=toHall;stone=!hall&&toStone;roman=!hall&&toRome;sites=hall?portals:medieval?medievalSites:stone?stoneSites:roman?romanSites:weimarSites;done=medieval?medievalDone:stone?stoneDone:roman?romanDone:weimarDone;visited=medieval?medievalVisited:stone?stoneVisited:roman?romanVisited:weimarVisited;cave=false;px=yaw=heading=0;pz=hall?-7:medieval?-11:0;document.querySelector('#hud b').textContent=hall?'CHRONOS · Halle der Zeit · 4.8':medieval?'CHRONOS · MITTELALTER · 4.8':(stone?'CHRONOS · STEINZEIT · 4.8':roman?'CHRONOS · IMPERIUM ROMANUM · 4.8':'CHRONOS · 1918–1923 · 4.8');document.querySelector('#progress').textContent=hall?'4 von 9 Portalen geöffnet':(visited.size===count()?'🏆 Zeitforscher · ':'')+'Gelöst: '+done.size+' / '+count();document.querySelector('#returnHall').hidden=hall;closePanel();}
-function portal(s){let x=s.x,z=s.z,c=s.color,side=Math.abs(x)>Math.abs(z),nx=side?-Math.sign(x):0,nz=side?0:-Math.sign(z),ux=nz,uz=-nx;
-function P(u,y,v){return [x+ux*u+nx*v,y,z+uz*u+nz*v]}
-function B(u,y,v,w,h,d,col){let p=P(u,y,v);box(p[0],y,p[2],side?d:w,h,side?w:d,col)}
+const stoneSites=[{"n": "Die ersten Menschen", "x": -25, "z": 18, "year": "Altsteinzeit", "color": "#8c7961", "text": "Menschen entwickelten sich über Millionen Jahre in Afrika. Unsere Art Homo sapiens entstand vor ungefähr 300.000 Jahren. Menschen gingen aufrecht und lebten in Gruppen. In einer Gruppe konnten Menschen gesammelte Nahrung teilen, auf Kinder aufpassen und einander vor Gefahren warnen.", "material": "Lies den Abschnitt über das Zusammenleben. Markiere gedanklich die Beispiele für Hilfe in der Gruppe.", "q": "Warum war die Gruppe hilfreich?", "a": ["Gemeinsam Schutz und Nahrung finden", "Weil es schon Städte gab", "Weil alle allein lebten"], "correct": 0, "task": "Nenne zwei Vorteile des Zusammenlebens. Nutze dafür Beispiele aus dem Sachtext.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Vorteile des Zusammenlebens. Nutze dafür Beispiele aus dem Sachtext."]], "icon": "🪨"}, {"n": "Die ersten Werkzeuge", "x": -40, "z": 35, "year": "Altsteinzeit", "color": "#8c7961", "text": "Frühe Menschen schlugen Steine so, dass scharfe Kanten entstanden. Damit konnten sie schneiden und Holz bearbeiten. Auch Holz und Knochen wurden genutzt.", "material": "Vergleiche in der Zeichnung die breite Fläche des Faustkeils und die dünne Schneide des Abschlags.", "q": "Wozu diente eine scharfe Steinkante?", "a": ["Zum Schreiben am Computer", "Zum Schneiden", "Zum Pflügen mit Traktoren"], "correct": 1, "task": "Nenne ein Werkzeug aus der Zeichnung. Beschreibe, wie seine Kante aussieht und wozu sie dienen konnte.", "extra": ["Beim Bearbeiten eines Steinkerns lösen sich flache Stücke. Man nennt sie Abschläge. Bearbeitungsspuren sind in der Zeichnung als einzelne Flächen am Stein sichtbar.", "", ["Nenne ein Werkzeug aus der Zeichnung. Beschreibe, wie seine Kante aussieht und wozu sie dienen konnte."]], "icon": "🪨"}, {"n": "Nomadentum", "x": 20, "z": 35, "year": "Altsteinzeit", "color": "#8c7961", "text": "Viele Gruppen der Altsteinzeit wechselten ihren Lagerplatz, wenn Nahrung knapp wurde oder Tiere weiterzogen. Sie nutzten Zelte, Hütten und geschützte Felsplätze. Ein leichtes Zelt konnte man abbauen und tragen. Taschen fassten Werkzeuge und Vorräte. Trockene Zweige für ein Feuer konnte die Gruppe an einem neuen Lagerplatz sammeln.", "material": "Suche am Modell das Zelt, das Gepäck und die Feuerstelle. Überlege, welche Dinge man tragen konnte.", "q": "Warum wechselten Gruppen ihren Lagerplatz?", "a": ["Wegen der Schulferien", "Wegen der Eisenbahn", "Um Nahrung zu finden"], "correct": 2, "task": "Nenne zwei Gründe, warum eine Gruppe ihren Lagerplatz wechselte.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Gründe, warum eine Gruppe ihren Lagerplatz wechselte.", "Stell dir vor, du ziehst mit deiner Gruppe weiter. Du kannst nur wenige Dinge tragen. Wähle zwei Gegenstände aus dem Modell und erkläre, warum du sie mitnimmst."]], "icon": "🪨"}, {"n": "Tiere der Steinzeit", "x": 43, "z": 42, "year": "Altsteinzeit", "color": "#8c7961", "text": "In kalten Phasen lebten in Europa Mammuts, Rentiere und Wollnashörner. In wärmeren Phasen gab es andere Tiergemeinschaften. Entdecke auf deinen Wegen auch Wisent, Höhlenbär, Höhlenlöwe und Riesenhirsch. Die Spielwelt stellt Tiere aus verschiedenen Zeiten und Lebensräumen nebeneinander.", "material": "Betrachte das Mammutmodell oben. Achte auf Ohren, Fell, Rüssel und Stoßzähne.", "q": "Welches Tier war an Kälte angepasst?", "a": ["Mammut", "Krokodil", "Papagei"], "correct": 0, "task": "Beschreibe zwei Merkmale des Mammuts. Erkläre an Fell oder Ohren, wie das Tier Wärme halten konnte.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Beschreibe zwei Merkmale des Mammuts. Erkläre an Fell oder Ohren, wie das Tier Wärme halten konnte."]], "icon": "🪨"}, {"n": "Die Jagd", "x": 45, "z": -20, "year": "Altsteinzeit", "color": "#8c7961", "text": "Jagd erforderte Wissen über Tiere, Spuren und Landschaft. Menschen nutzten je nach Zeit Holzspeere und später weitere Jagdgeräte. Jagd war gefährlich und gelang nicht immer. Bei einer gemeinsamen Jagd konnte eine Person Spuren suchen, eine andere die Tiere aus der Ferne beobachten. Frische Abdrücke konnten Hinweise auf die Richtung geben, in die die Tiere gegangen waren.", "material": "Lies das Beispiel zur gemeinsamen Jagd. Achte darauf, welche Aufgaben verschiedene Personen übernehmen.", "q": "Was half bei der Jagd?", "a": ["Spuren lesen", "Straßenlaternen", "Autos"], "correct": 0, "task": "Nenne zwei Aufgaben, die Menschen bei der gemeinsamen Jagd übernehmen konnten.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Aufgaben, die Menschen bei der gemeinsamen Jagd übernehmen konnten.", "Stell dir vor, du findest im weichen Boden frische Tierspuren. Erkläre, was du der Gruppe zeigen würdest und warum."]], "icon": "🪨"}, {"n": "Jäger und Sammler", "x": 12, "z": -35, "year": "Altsteinzeit", "color": "#8c7961", "text": "Menschen sammelten je nach Jahreszeit Beeren, Nüsse, Wurzeln und andere essbare Pflanzen. Fischfang und Jagd ergänzten die Nahrung. Im Herbst konnten Gruppen zum Beispiel Nüsse sammeln. In der kalten Jahreszeit fanden sie vielerorts weniger frische Pflanzen als im Sommer.", "material": "Lies zur Nahrung im Jahreslauf. Suche nach pflanzlichen und tierischen Beispielen.", "q": "Was sammelten Menschen?", "a": ["Plastikflaschen", "Nüsse", "Konservendosen"], "correct": 1, "task": "Nenne drei Dinge, die Menschen sammeln konnten. Nenne außerdem eine andere Möglichkeit, Nahrung zu beschaffen.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne drei Dinge, die Menschen sammeln konnten. Nenne außerdem eine andere Möglichkeit, Nahrung zu beschaffen."]], "icon": "🪨"}, {"n": "Neandertaler", "x": -42, "z": -28, "year": "Altsteinzeit", "color": "#8c7961", "text": "Neandertaler lebten in Europa und Westasien. Sie nutzten Feuer und Werkzeuge und versorgten auch verletzte Gruppenmitglieder. Vor rund 40.000 Jahren verschwanden sie als eigenständige Population. Einige ihrer Gene leben in heutigen Menschen weiter. Wer verletzt war, konnte im Lager am Feuer bleiben. Andere konnten Nahrung teilen und beim Gehen helfen.", "material": "Lies über Feuer, Werkzeuge und Hilfe für Verletzte. Suche im Felsunterstand nach der Feuerstelle und den Steinabschlägen.", "q": "Welche Aussage stimmt?", "a": ["Sie kannten keine Werkzeuge", "Sie waren Dinosaurier", "Sie nutzten Feuer"], "correct": 2, "task": "Nenne zwei Gemeinsamkeiten von Neandertalern und Homo sapiens.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Nenne zwei Gemeinsamkeiten von Neandertalern und Homo sapiens.", "Stell dir vor, jemand aus deiner Gruppe hat sich am Bein verletzt. Beschreibe zwei Möglichkeiten, wie die Gruppe helfen könnte."]], "icon": "🪨"}, {"n": "Das alltägliche Leben", "x": -12, "z": -48, "year": "Altsteinzeit", "color": "#8c7961", "text": "Feuer spendete Wärme und Licht. Menschen fertigten Kleidung aus Tierhäuten und erzählten vermutlich Geschichten. Höhlenbilder zeigen unter anderem Tiere; ihre genaue Bedeutung ist oft unbekannt.", "material": "Beobachte die didaktische Nachbildung in der Spielwelt.", "q": "Was wissen wir über Höhlenbilder?", "a": ["Ihre Bedeutung ist immer sicher", "Viele zeigen Tiere", "Sie wurden mit Kameras gemacht"], "correct": 1, "task": "Betritt die Höhle, beschreibe die Malerei und zeichne ein eigenes Tierbild im Heft.", "extra": ["Die Spielwelt verbindet Beispiele aus verschiedenen Zeiten der Altsteinzeit; sie ist keine Rekonstruktion eines einzigen Ortes.", "", ["Betritt die Höhle, beschreibe die Malerei und zeichne ein eigenes Tierbild im Heft."]], "icon": "🪨"}, {"n": "Ötzi – der Mann aus dem Eis", "x": 48, "z": -48, "year": "Kupferzeit · um 3300 v. Chr.", "color": "#aab9bd", "text": "Ötzi lebte vor rund 5300 Jahren. 1991 wurde seine Mumie in den Alpen entdeckt. Er trug Kleidung aus Fell und Leder und hatte ein Kupferbeil, einen Bogen und Pfeile bei sich. Der Beilkopf bestand aus Kupfer. Der Stiel war aus Holz. Im Köcher konnten Pfeile getragen werden.", "material": "Zoome bei Bedarf in die Zeichnung. Suche Beil, Bogen und Köcher. Lies die Beschriftung am Beilkopf.", "q": "Was zeigt Ötzis Kupferbeil?", "a": ["Menschen kannten bereits Metall", "Ötzi lebte mit Mammuts", "Es gab schon Autos"], "correct": 0, "task": "Nenne drei Ausrüstungsstücke aus der großen Abbildung.", "extra": ["Ötzi lebte viel später als die Menschen der Altsteinzeit. In seiner Zeit gab es bereits Ackerbau und Viehzucht.", "", ["Nenne drei Ausrüstungsstücke aus der großen Abbildung.", "Beschreibe, aus welchen Materialien das Beil bestand. Nutze die Beschriftung in der Zeichnung."]], "icon": "🪓"}]; const stoneDone=new Set(),stoneVisited=new Set(); let stone=false; portals.unshift({n:"Die Steinzeit",x:0,z:17,color:"#d6a65c"}); function count(){return sites.filter(s=>!s.kind).length} let cave=false; function switchWorld(toHall,toRome=false,toStone=false,toMedieval=false){if(!toHall&&weimarClassMode&&(toRome||toStone||toMedieval))return;resetCamera();discoveryInside=false;colosseumInside=false;selectedMarker=null;menuOrbit=false;medieval=!toHall&&toMedieval;castleInside=false;examMode=false;document.querySelector("#exam").hidden=toHall;hall=toHall;stone=!hall&&toStone;roman=!hall&&toRome;sites=hall?portals:medieval?medievalSites:stone?stoneSites:roman?romanSites:weimarSites;done=medieval?medievalDone:stone?stoneDone:roman?romanDone:weimarDone;visited=medieval?medievalVisited:stone?stoneVisited:roman?romanVisited:weimarVisited;cave=false;px=yaw=heading=0;pz=hall?-7:medieval?-11:0;document.querySelector('#hud b').textContent=hall?'CHRONOS · Halle der Zeit · 5.0.0':medieval?'CHRONOS · MITTELALTER · 5.0.0':(stone?'CHRONOS · STEINZEIT · 5.0.0':roman?'CHRONOS · IMPERIUM ROMANUM · 5.0.0':'CHRONOS · 1918–1923 · 5.0.1');document.querySelector('#progress').textContent=hall?(weimarClassMode?'Unterrichtszugang · nur Weimar':'4 Zeitportale geöffnet'):(visited.size===count()?'🏆 Zeitforscher · ':'')+'Gelöst: '+done.size+' / '+count();document.querySelector('#returnHall').hidden=hall;closePanel(false);}
+function portal(s){let x=s.x,z=s.z,c=s.color,side=Math.abs(x)>Math.abs(z),nx=side?-Math.sign(x):0,nz=s.kind==='world-return'?-1:(side?0:-Math.sign(z)),ux=nz,uz=-nx;
+const base=s.kind==='world-return'?terrain(x,z):0;
+function P(u,y,v){return [x+ux*u+nx*v,base+y,z+uz*u+nz*v]}
+function B(u,y,v,w,h,d,col){let p=P(u,y,v);box(p[0],p[1],p[2],side?d:w,h,side?w:d,col)}
 B(0,0,0,5.8,.22,2.4,'#615a50'); B(0,.22,0,5.3,.16,2,'#b3a38b');
 for(let k of [-1,1]){B(k*2.35,.38,0,1.05,4.6,1.05,'#b7aa94');for(let y of [.4,.7,4.5,4.8])B(k*2.35,y,0,1.3,.16,1.3,'#d1bd91');for(let j=0;j<3;j++)B(k*2.35+(j-1)*.23,.9,.55,.055,3.5,.07,'#807664')}
 for(let i=0;i<12;i++){let a=i*Math.PI/12,b=(i+1)*Math.PI/12;for(let v of [-.5,.5])poly([P(2.65*Math.cos(a),4.4+2.65*Math.sin(a),v),P(2.65*Math.cos(b),4.4+2.65*Math.sin(b),v),P(1.65*Math.cos(b),4.4+1.65*Math.sin(b),v),P(1.65*Math.cos(a),4.4+1.65*Math.sin(a),v)],shade('#c5b394',.78+i%3*.1))}
@@ -36,6 +59,7 @@ for(const k of [-1,1]){
   B(k*2.35,1.30,.61,.66,.095,.13,'#c7a46d');
   B(k*2.35,3.55,.61,.66,.095,.13,'#c7a46d');
 }
+if(s.kind==='world-return')return;
 let u=4.1;B(u,0,0,1.65,.65,1.65,'#827664');B(u,.65,0,1.8,.12,1.8,'#c7b28b');let i=portals.indexOf(s);
 if(i===0){for(let j=0;j<8;j++)B(u,.77+j*.18,0,1.5-j*.17,.18,1.5-j*.17,'#d5b16b')}
 if(i===1){B(u,.77,0,.8,.2,.8,'#e1d7c1');B(u,.97,0,.55,1.45,.55,'#ded4bf');B(u,2.42,0,.85,.25,.85,'#e1d7c1')}
@@ -49,7 +73,12 @@ function resize(){let d=Math.min(devicePixelRatio,quality);W=C.clientWidth;H=C.c
 
 const gpuCanvas = document.createElement('canvas');
 const gl = gpuCanvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
-let gpu = null, mesh = [], translucent = [], surfaceMaterial = 0;
+let gpu=null, surfaceMaterial=0;
+// Reuse the two buffers across frames, including after a graphics context restore.
+function vertexBatch(){
+  return {data:new Float32Array(65536),length:0};
+}
+const mesh=vertexBatch(),translucent=vertexBatch();
 const palette = new Map(), vertexStride = 11;
 
 function initGraphics() {
@@ -99,6 +128,12 @@ function rgba(color) {
 function gpuPoly(vertices,color) {
   const channels = rgba(color);
   const target = channels[3]<.99 ? translucent : mesh;
+  const required=target.length+(vertices.length-2)*3*vertexStride;
+  if(required>target.data.length){
+    const larger=new Float32Array(Math.max(required,target.data.length*2));
+    larger.set(target.data);
+    target.data=larger;
+  }
   const [a,b,c] = vertices;
   const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
   const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
@@ -106,8 +141,13 @@ function gpuPoly(vertices,color) {
   const length=Math.hypot(nx,ny,nz)||1;
   for(let i=1;i<vertices.length-1;i++) {
     for(const pos of [a,vertices[i],vertices[i+1]]) {
-      target.push(pos[0],pos[1],pos[2],channels[0],channels[1],channels[2],channels[3],
-        nx/length,ny/length,nz/length,surfaceMaterial);
+      const data=target.data,offset=target.length;
+      data[offset]=pos[0];data[offset+1]=pos[1];data[offset+2]=pos[2];
+      data[offset+3]=channels[0];data[offset+4]=channels[1];
+      data[offset+5]=channels[2];data[offset+6]=channels[3];
+      data[offset+7]=nx/length;data[offset+8]=ny/length;data[offset+9]=nz/length;
+      data[offset+10]=surfaceMaterial;
+      target.length+=vertexStride;
     }
   }
 }
@@ -133,7 +173,7 @@ function renderGPU() {
     gl.uniform1f(uniforms.farPlane,scene.far);
     gl.uniform1f(uniforms.caveLight,cave ? .89+.06*Math.sin(sceneTime*7)+.035*Math.sin(sceneTime*11) : 0);
     gl.uniform1f(uniforms.detail,quality<1?.52:1);
-    gl.uniform1f(uniforms.hallClock,hall?hallTime():0);
+    gl.uniform1f(uniforms.hallClock,hall||returnPortalOpen()||worldFinale?hallTime():0);
     gl.uniform1f(uniforms.hallLight,hall?1:0);
     gl.uniform3f(uniforms.sunTint,...scene.sun);
     gl.uniform1f(uniforms.worldClock,hallMotionReduced?0:sceneTime%3600);
@@ -145,7 +185,7 @@ function renderGPU() {
     }
     const batch = vertices => {
       if(!vertices.length) return;
-      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER,vertices.data.subarray(0,vertices.length),gl.DYNAMIC_DRAW);
       gl.drawArrays(gl.TRIANGLES,0,vertices.length/vertexStride);
     };
     gl.disable(gl.BLEND);
@@ -168,9 +208,9 @@ function jewel(x,y,z,rx,ry,rz,c,turn=0){let rings=[[-.95,.25],[-.48,.88],[.25,1]
 let cameraPitch=.349, cameraDistance=9, projectedCamera;
 function cameraPose(){
   let distance=cameraDistance;
-  const target=1.42+(stone&&!cave&&!examMode?terrain(px,pz):0);
-  if(discoveryInside||castleInside||cave||hall){
-    const limit=discoveryInside?{x:discoveryBounds.x-.45,zMin:discoveryBounds.minZ+.45,zMax:discoveryBounds.maxZ-.45}:castleInside?{x:castleBounds.x-.48,zMin:castleBounds.z0+.45,zMax:castleBounds.z1-.45}:cave?{x:caveBounds.x-.60,zMin:caveBounds.minZ+.52,zMax:caveBounds.maxZ-.52}:{x:22.45,zMin:-22.45,zMax:22.45};
+  const target=1.42+(terrain(px,pz));
+  if(discoveryInside||castleInside||cave||hall||colosseumInside){
+    const limit=colosseumInside?{x:18.7,zMin:-15.55,zMax:15.55}:discoveryInside?{x:discoveryBounds.x-.45,zMin:discoveryBounds.minZ+.45,zMax:discoveryBounds.maxZ-.45}:castleInside?{x:castleBounds.x-.48,zMin:castleBounds.z0+.45,zMax:castleBounds.z1-.45}:cave?{x:caveBounds.x-.60,zMin:caveBounds.minZ+.52,zMax:caveBounds.maxZ-.52}:{x:22.45,zMin:-22.45,zMax:22.45};
     const backX=-Math.sin(yaw),backZ=-Math.cos(yaw);
     if(Math.abs(backX)>.001) distance=Math.min(distance,((backX>0?limit.x:-limit.x)-px)/backX);
     if(Math.abs(backZ)>.001) distance=Math.min(distance,((backZ>0?limit.zMax:limit.zMin)-pz)/backZ);
@@ -227,7 +267,7 @@ for(let side of [-1,1]){for(let y of [1.1,2.7]){box(x+side*3.04,y,z,.12,.95,1.15
 if(s.n==='Rathaus'){box(x,4,z,1.5,2.3,1.5,'#c6b294');box(x,6.2,z,1.8,.22,1.8,'#685147');}
 if(s.n==='Bäckerei'||s.n==='Zeitungskiosk'){for(let side of [-1,1])for(let i=0;i<12;i++){let xx=x-2.7+i*.45;poly([[xx,2.35,z+side*2.57],[xx+.45,2.35,z+side*2.57],[xx+.45,1.95,z+side*3.35],[xx,1.95,z+side*3.35]],i%2?'#e1d2b0':'#895747')}}
 }
-function tree(x,z){if(Math.hypot(x-px,z-pz)>85)return;let k=.85+.25*Math.sin(x*2+z);box(x,0,z,.38,2.7*k,.38,'#806044');let c=roman?'#65844b':'#54884b';jewel(x,3.15*k,z,1.5*k,1.65*k,1.35*k,c,x);jewel(x-.85*k,2.8*k,z+.15,1.05*k,1.05*k,1.05*k,'#68964e',z);jewel(x+.78*k,3.05*k,z-.3,1.05*k,1.2*k,1.05*k,'#739b50',x+z)}
+function tree(x,z){if(inWeimar()&&!safeTree(x,z))return;if(Math.hypot(x-px,z-pz)>85)return;let k=.85+.25*Math.sin(x*2+z);const base=terrain(x,z);box(x,base,z,.38,2.7*k,.38,'#806044');let c=roman?'#65844b':'#54884b';jewel(x,base+3.15*k,z,1.5*k,1.65*k,1.35*k,c,x);jewel(x-.85*k,base+2.8*k,z+.15,1.05*k,1.05*k,1.05*k,'#68964e',z);jewel(x+.78*k,base+3.05*k,z-.3,1.05*k,1.2*k,1.05*k,'#739b50',x+z)}
 function lamp(x,z){box(x,0,z,.32,.25,.32,'#55534a');box(x,.25,z,.1,2.8,.1,'#343c37');box(x,3.02,z,.34,.45,.34,'#e5d6a5');box(x,3.48,z,.48,.12,.48,'#343c37');}
 let sceneTime=0,lastDraw=false;
 function shadow(x,z,w,d,dx=.7){
@@ -236,20 +276,30 @@ function shadow(x,z,w,d,dx=.7){
 }
 function bench(x,z){shadow(x,z,2,.8);box(x-.7,0,z,.15,.65,.55,'#48433b');box(x+.7,0,z,.15,.65,.55,'#48433b');box(x,.62,z,1.9,.13,.65,'#846344');box(x,1.02,z-.3,1.9,.22,.12,'#846344');}
 function barrel(x,z){shadow(x,z,.8,.8);box(x,0,z,.72,.92,.72,'#896443');for(let y of [.12,.72])box(x,y,z,.77,.09,.77,'#49463e');}
-function citizen(x,z,cloth,t,still=false){
+function citizen(x,z,cloth,walker){
   if(Math.hypot(x-px,z-pz)>62)return;
-  const p=localFrame(x,z,0,still||Math.cos(t*.16)>=0?1:-1);
+  const still=!walker;
+  const {fx,fz}=walker?walkingPose(walker):{fx:0,fz:1};
+  const frame=localFrame(x,z,fx,fz);
+  const phase=walker?walker.walked/1.26:0;
+  const stride=walker?Math.min(1,walker.speed/.46):0;
+  const bob=.025*stride*(1-Math.cos(phase*4*Math.PI));
+  const p=(u,y,v)=>frame(u,y+bob,v);
   const b=(...a)=>localBox(p,...a);
-  const swing=still?0:.18*Math.sin(t*7);
   const skin=still?'#c5a184':'#b68b73';
   shadow(x,z,.65,.5);
   for(const side of [-1,1]){
-    const f=side*swing;
-    horseLink(p,[side*.15,.86,0],[side*.15,.47,.48*f],.207,'#45413c');
-    horseLink(p,[side*.15,.47,.48*f],[side*.15,.11,f],.167,'#45413c');
-    b(side*.15,.01,f+.075,.185,.12,.34,'#3f332e');
-    horseLink(p,[side*.31,1.42,0],[side*.38,.93,-f],.157,cloth);
-    b(side*.38,.84,-f,.11,.11,.14,skin);
+    const cycle=(phase+(side===1?.5:0))%1;
+    const swing=Math.max(0,(cycle-.56)/.44);
+    const foot=stride*(cycle<.56?.3528-1.26*cycle:-.3528*Math.cos(Math.PI*swing));
+    const lift=.12*stride*Math.sin(Math.PI*swing);
+    const knee=.48*foot+.70*lift;
+    horseLink(frame,[side*.15,.86+bob,0],[side*.15,.47+lift*.5,knee],.207,'#45413c');
+    horseLink(frame,[side*.15,.47+lift*.5,knee],[side*.15,.11+lift,foot],.167,'#45413c');
+    localBox(frame,side*.15,.01+lift,foot+.075,.185,.12,.34,'#3f332e');
+    horseLink(p,[side*.31,1.42,0],[side*.36,1.15,-foot*.43],.157,cloth);
+    horseLink(p,[side*.36,1.15,-foot*.43],[side*.38,.93,.055-foot*.73],.14,cloth);
+    b(side*.38,.84,.055-foot*.73,.11,.11,.14,skin);
   }
   horseVolume(p,0,1.12,0,.32,.49,.21,cloth);
   for(const side of [-1,1]){
@@ -264,9 +314,10 @@ function citizen(x,z,cloth,t,still=false){
     horseVolume(p,0,1.98,-.015,.198,.104,.177,shade(cloth,.83));
   }
 }
-function life(){for(let x of [-7,7])for(let z of [-20,20])bench(x,z);for(let x of [-15,15])for(let z of [-11,9]){barrel(x,z);box(x+.9,0,z,.8,.55,.7,'#a08358');}for(let i=0;i<4;i++){let t=sceneTime+i*5;citizen(i%2?7:-7,Math.sin(t*.16)*19,['#68594b','#53645c','#786653','#555764'][i],t);}drawWagon();}
+function life(){for(let x of [-7,7])for(let z of [-20,20])bench(x,z);for(let x of [-15,15])for(let z of [-11,9]){barrel(x,z);box(x+.9,0,z,.8,.55,.7,'#a08358');}for(const walker of weimarWalkers){const {x,z}=walkingPose(walker);citizen(x,z,walker.cloth,walker);}drawWagon();}
 
-function landscape(){weimarGroundPlane();for(let i=0;i<42;i++){let x=-39+Math.sin(i*7.13)*16,z=-22+Math.cos(i*3.77)*18;if(Math.abs(x+48)>4&&Math.abs(z+35)>4&&Math.hypot(x-px,z-pz)<48){shadow(x,z,2,2,2);tree(x,z)}}for(let z of [12,42,-35]){for(let x=28;x<=36;x+=.6)box(x,0,z,.55,.12,5.8,'#98764e');for(let x of [28,32,36])for(let k of [-1,1])box(x,.12,z+k*2.8,.18,.9,.18,'#70543b');for(let k of [-1,1])box(32,.95,z+k*2.8,8.5,.15,.15,'#70543b')}}
+function landscape(){weimarGroundPlane();for(let i=0;i<42;i++){let x=-39+Math.sin(i*7.13)*16,z=-22+Math.cos(i*3.77)*18;if(Math.abs(x+48)>4&&Math.abs(z+35)>4&&Math.hypot(x-px,z-pz)<48){shadow(x,z,2,2,2);tree(x,z)}}drawWeimarBanks();for(const z of weimarRoadZs)drawRiverBridge(z);}
+
 
 function details(){
 for(let x of [-10,10])for(let z of [-23,23]){shadow(x,z,2,2,1.5);box(x,0,z,2,.22,2,'#8e8170');box(x,.22,z,1.8,.45,1.8,'#a6987e');box(x,.67,z,1.45,.07,1.45,'#65563c');for(let i=0;i<5;i++){let a=i*2.4;box(x+Math.cos(a)*.5,.7,z+Math.sin(a)*.5,.12,.45,.12,'#587044');box(x+Math.cos(a)*.5,1.1,z+Math.sin(a)*.5,.23,.18,.23,i%2?'#b97555':'#d9b66d')}}
@@ -283,6 +334,7 @@ function romanScene(){
   for(const site of romanSites){
     if(Math.hypot(site.x-px,site.z-pz)>105) continue;
     if(site.n!=='Gallisches Dorf' && site.n!=='Circus Maximus' && !site.kind) shadow(site.x,site.z,7,6,2);
+    if(site===colosseumLesson||site===thermaeLesson)continue;
     if(site.n==='Circus Maximus') drawCircus();
     else if(site.kind==='person') drawCaesar(site);
     else romanStation(site);
@@ -290,52 +342,104 @@ function romanScene(){
   romanWalkers();
   marchingLegion();
   tiber();
+  romanExpansion();
 }
 function nature(){for(let i=0;i<220;i++){let x=Math.sin(i*12.989+2)*61,z=Math.cos(i*7.137+1)*61;if(Math.hypot(x-px,z-pz)>24||Math.abs(x-32)<7||[12,42,-35].some(v=>Math.abs(z-v)<5)||[-48,-14,0,48].some(v=>Math.abs(x-v)<4)||sites.some(s=>Math.hypot(x-s.x,z-s.z)<7))continue;let c=roman?'#788348':'#527344';for(let j=0;j<4;j++){let a=j*1.57+i,h=.22+.14*Math.sin(i+j),u=x+Math.cos(a)*.25,v=z+Math.sin(a)*.25;poly([[u-.08,.025,v],[u+.08,.025,v],[u+Math.cos(a)*.16,h,v+Math.sin(a)*.16]],shade(c,.8+j*.12));}if(i%9===0){shadow(x,z,1.8,1.6,2);if(roman){box(x,0,z,.23,2.3,.23,'#796044');for(let j=0;j<3;j++){let y=1.6+j*1.1,r=.85-j*.18;for(let k=0;k<8;k++){let a=k*Math.PI/4,b=a+Math.PI/4;poly([[x+Math.cos(a)*r,y,z+Math.sin(a)*r],[x+Math.cos(b)*r,y,z+Math.sin(b)*r],[x,y+2,z]],shade('#48613c',.75+k*.065));}}}else tree(x,z);}}}
 function aqueductPass(x,z){
-  if(x < -59 || x > 15 || Math.abs(z+25)>=1.24)return true;
-  return Math.abs(x+58-6*Math.round((x+58)/6))>.96;
+  if(Math.abs(x+55.5)>=1.25||z>-31||z<-124)return true;
+  return Math.abs(z+123-7*Math.round((z+123)/7))>1.03;
 }
-function romanArchitecture(){for(let x=-58;x<=14;x+=6){let z=-25;box(x,0,z,1.5,6,2,'#c7b28a');box(x,5.8,z,1.9,.35,2.3,'#e1cba1');if(x<14){for(let j=0;j<10;j++){let a=j*Math.PI/10,b=(j+1)*Math.PI/10;let v=(t,r,d)=>[x+3+Math.cos(t)*r,3.8+Math.sin(t)*r,z+d];for(let d of [-.9,.9])poly([v(a,2.35,d),v(b,2.35,d),v(b,2.85,d),v(a,2.85,d)],shade('#c7b28a',.83+j*.025));}box(x+3,6.35,z,6,.65,2.3,'#d4bd94');box(x+3,7,z,6,.18,2.5,'#a18c69');}}for(let x of [-23,-5,4]){let z=23;box(x,0,z,5,8,5,'#cda77c');for(let y of [2.4,4.7,6.8]){box(x,y,z,5.15,.13,5.15,'#e3c9a0');for(let a of [-1.4,1.4]){box(x+a,y+.25,z+2.55,.8,1.05,.1,'#584838');box(x+a,y+.17,z+2.62,1,.12,.25,'#b89970');}}box(x,8,z,5.5,.4,5.5,'#9b5539');shadow(x,z,5,5,3);}for(let x of [-20,-8])for(let z of [8,11]){box(x,0,z,.9,.3,.9,'#bba98b');box(x,.3,z,.48,3.4,.48,'#e4d6b7');box(x,3.7,z,.85,.25,.85,'#d0bfa1');}}
-function draw(){const cam=cameraPose();projectedCamera={...cam,c:Math.cos(cam.p),s:Math.sin(cam.p),cy:Math.cos(yaw),sy:Math.sin(yaw)};paintSky();const accelerated=Boolean(gpu);surfaceMaterial=0;faces=[];markers=[];mesh=[];translucent=[];if(examMode){examScene()}else if(discoveryInside){discoveryInterior()}else if(hall){drawPortalHall()}else if(medieval){if(castleInside)medievalInterior();else medievalOutside()}else if(stone){if(cave)enlargedCave();else {updateIceAnimals();stoneScene()}}else if(roman){surfaceMaterial=1;romanScene();surfaceMaterial=0}else{landscape();drawWeimarHorizon();nature();wildDecor();sites.forEach(s=>{shadow(s.x,s.z,s.kind?1:6,s.kind?1:5,2);s.kind?prop(s):s.n==='Rathaus'?weimarTownHall(s):house(s)});surfaceMaterial=-1;life();surfaceMaterial=0;details();trackSide();weimarBlocks.forEach(weimarBuilding);for(let x of [-25,25])for(let z of [-25,-12,0,12,25])tree(x,z);for(let x of [-19,19])for(let z of [-17,0,17])tree(x,z);for(let x of [-6,6])for(let z of [-10,0,10])lamp(x,z);}if(!hall&&!examMode){if(!discoveryInside)discoveryExterior();learningBeacons();}if(!introActive){shadow(px,pz,.8,.65,.45);surfaceMaterial=-1;drawTraveler();surfaceMaterial=0;}if(!renderGPU()){if(accelerated){draw();return;}faces.sort((a,b)=>Number(b.ground)-Number(a.ground)||b.d-a.d);for(let f of faces){g.beginPath();f.p.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=f.col;g.fill();if(f.ground!==2){g.strokeStyle='#302b240d';g.stroke()}}}for(let s of (examMode||introActive?[]:interactiveSites())){if((s.kind==='exit'||s.kind==='castle-exit'||s.kind==='discovery-exit')&&(s.x-px)*Math.sin(yaw)+(s.z-pz)*Math.cos(yaw)<0) continue;const markerHeight=s.height??(hall?6.3:s.kind==='animal'?(s.n==='Wollhaarmammut'?4.5:2.8):s.n==='Gallisches Dorf'?3.25:s.kind?2.9:medieval?3.5:stone?3.8:6.1);let p=project(s.x,markerHeight+(stone&&!cave&&!discoveryInside?terrain(s.x,s.z):0),s.z);if(p[2]>1&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){g.font='bold 14px system-ui';let t=((done.has(s.n)||explored.has(s.n)||((s.kind==='animal'||s.kind==='discovery-study'||s.kind==='person')&&writing[era()+':'+s.n]?.finished))?'✓ ':'! ')+(hall&&s.n==='Die Steinzeit'?'Steinzeit':s.n)+(hall&&Math.hypot(s.x-px,s.z-pz)<9?portalStatus(s):''),tw=g.measureText(t).width;g.fillStyle='#28352ce8';g.fillRect(p[0]-tw/2-8,p[1]-20,tw+16,27);g.fillStyle='#f4d28e';g.textAlign='center';g.fillText(t,p[0],p[1]-2);markers.push({s,x:p[0],y:p[1]-7,w:tw+16})}}if(hall){let vignette=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.18,W/2,H*.45,Math.max(W,H)*.72);vignette.addColorStop(0,'#e8bd6810');vignette.addColorStop(1,'#16130f65');g.fillStyle=vignette;g.fillRect(0,0,W,H);}if(introActive)return;if(hall)drawHallRewardLabels();let near=nearest();document.querySelector('#hint').textContent=examMode?'Prüfung: Gehe zum nächsten Tor und tippe auf Untersuchen.':near?'In Reichweite: '+near.n:(hall?'Gehe zu einem Zeitportal.':'Erkunde Gebäude, Personen und Gegenstände.');drawMinimap();}
+function romanArchitecture(){for(let x of [-23,-5,4]){let z=23;box(x,0,z,5,8,5,'#cda77c');for(let y of [2.4,4.7,6.8]){box(x,y,z,5.15,.13,5.15,'#e3c9a0');for(let a of [-1.4,1.4]){box(x+a,y+.25,z+2.55,.8,1.05,.1,'#584838');box(x+a,y+.17,z+2.62,1,.12,.25,'#b89970');}}box(x,8,z,5.5,.4,5.5,'#9b5539');shadow(x,z,5,5,3);}for(let x of [-20,-8])for(let z of [8,11]){box(x,0,z,.9,.3,.9,'#bba98b');box(x,.3,z,.48,3.4,.48,'#e4d6b7');box(x,3.7,z,.85,.25,.85,'#d0bfa1');}}
+function draw(){const cam=cameraPose();projectedCamera={...cam,c:Math.cos(cam.p),s:Math.sin(cam.p),cy:Math.cos(yaw),sy:Math.sin(yaw)};paintSky();const accelerated=Boolean(gpu);surfaceMaterial=0;faces=[];markers=[];mesh.length=0;translucent.length=0;if(examMode){examScene()}else if(discoveryInside){discoveryInterior()}else if(hall){drawPortalHall()}else if(medieval){if(castleInside)medievalInterior();else medievalOutside()}else if(stone){if(cave)enlargedCave();else {updateIceAnimals();stoneScene()}}else if(roman){surfaceMaterial=1;if(colosseumInside)drawColosseumInside();else romanScene();surfaceMaterial=0}else{landscape();drawWeimarHorizon();nature();wildDecor();sites.forEach(s=>{shadow(s.x,s.z,s.kind?1:6,s.kind?1:5,2);s.kind?prop(s):s.n==='Rathaus'?weimarTownHall(s):house(s)});surfaceMaterial=-1;life();surfaceMaterial=0;details();drawWeimarRailway();drawBoulevard();weimarBlocks.forEach(weimarBuilding);for(let x of [-25,25])for(let z of [-25,-12,0,12,25])tree(x,z);for(let x of [-19,19])for(let z of [-17,0,17])tree(x,z);for(let x of [-6,6])for(let z of [-10,0,10])lamp(x,z);}if(!hall&&!examMode){if(!discoveryInside&&!colosseumInside)discoveryExterior();learningBeacons();drawFinalePortal();}drawWorldMarkers();if(!introActive&&!menuOrbit&&!worldFinale&&(!colosseumInside||cam.d>1.8)){shadow(px,pz,.8,.65,.45);surfaceMaterial=-1;drawTraveler();surfaceMaterial=0;}if(!renderGPU()){if(accelerated){draw();return;}faces.sort((a,b)=>Number(b.ground)-Number(a.ground)||b.d-a.d);for(let f of faces){g.beginPath();f.p.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=f.col;g.fill();if(f.ground!==2){g.strokeStyle='#302b240d';g.stroke()}}}registerWorldMarkers();if(hall){let vignette=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.18,W/2,H*.45,Math.max(W,H)*.72);vignette.addColorStop(0,'#e8bd6810');vignette.addColorStop(1,'#16130f65');g.fillStyle=vignette;g.fillRect(0,0,W,H);}if(hall)drawPortalPlaques();if(introActive||worldFinale)return;if(hall)drawHallRewardLabels();if(inWeimar())streetOverlay();
+  let near=nearest();
+  const useButton=document.querySelector('#use');
+  const label=near?.kind==='talk'?'Ansprechen':'Untersuchen';
+  if(useButton.textContent!==label)useButton.textContent=label;
+  if(inWeimar()){
+    const district=px>=66;
+    const headingText=district?'Goldene Zwanziger · 1924–1929':'CHRONOS · 1918–1923 · 5.0.1';
+    const hud=document.querySelector('#hud b');
+    if(hud.textContent!==headingText)hud.textContent=headingText;
+    const solved=goldenSites.filter(site=>writing['weimar:'+site.n]?.finished).length;
+    const progress='Weimar '+weimarDone.size+'/5 · 1924–29 '+solved+'/4';
+    const display=document.querySelector('#progress');
+    if(display.textContent!==progress)display.textContent=progress;
+    if(O.hidden)selectMusic('weimar',district?'Boulevard':'');
+  }
+  document.querySelector('#hint').textContent=examMode?'Prüfung: Gehe zum nächsten Tor und tippe auf Untersuchen.':near?.kind==='talk'?(conversation?.speaker===near&&conversation.until>sceneTime?directions[near.i][near.tip]:near.n+' · Ansprechen'):near?'In Reichweite · Untersuchen':sceneTime<approachHintUntil?'Gehe näher an den markierten Ort und tippe erneut.':returnPortalHint()||(hall?'Gehe zu einem Zeitportal.':'Erkunde Gebäude, Personen und Gegenstände.');drawMinimap();}
 function drawMinimap(){
-  const size=127,left=10,top=10,center=size/2;
-  const scale=(hall?2:medieval&&!castleInside&&!discoveryInside?.40:.67)*1.3;
-  const x=value=>left+center+value*scale, y=value=>top+center-value*scale;
+  const size=127*1.2,left=10,top=10,center=size/2;
+  const scale=inWeimar()?.79:(hall?2:medieval&&!castleInside&&!discoveryInside?.40:.67)*1.3*1.2;
+  const x=value=>left+center+(value-(inWeimar()?25:0))*scale, y=value=>top+center-value*scale;
   g.save();
   g.beginPath();g.rect(left,top,size,size);g.clip();
   g.fillStyle='#24342cea';g.fillRect(left,top,size,size);
   if(medieval&&!castleInside){g.fillStyle='#78a6b8';g.fillRect(left,y(28)-2,size,5);}
-  if(roman){g.fillStyle='#78a6b8';g.fillRect(left,y(72)-3,size,5);}
-  if(!hall&&!roman&&!stone&&!medieval){g.fillStyle='#78a6b8';g.fillRect(x(32)-2,top,5,size);}
+  if(roman&&!colosseumInside){g.fillStyle='#78a6b8';g.fillRect(left,y(72)-3,size,5);}
+  if(inWeimar())streetMap(x,y);
   for(const s of (interactiveSites())){
-    g.fillStyle=done.has(s.n)?'#82c98b':'#e9c178';
+    if(s.kind==='talk'){
+      g.fillStyle='#f9eee2';g.beginPath();g.arc(x(s.x),y(s.z),1.7,0,Math.PI*2);g.fill();continue;
+    }
+    if(s.z===railZ&&s.kind==='world-info')continue;
+    g.fillStyle=done.has(s.n)||writing[era()+':'+s.n]?.finished?'#84e897':s.kind==='bonus'?'#ff9bdf':s.kind==='district'?'#78edff':s.kind?'#fff5bd':'#e9af42';
     g.fillRect(x(s.x)-3.5,y(s.z)-3.5,7,7);
   }
   g.fillStyle='#fff4db';g.font='12px system-ui';g.textAlign='center';g.fillText('N',left+center,top+14);
-  g.beginPath();g.arc(x(px),y(pz),5,0,Math.PI*2);g.fill();
+  const keepInside=(value,start)=>Math.max(start+10,Math.min(start+size-10,value));
+  g.translate(keepInside(x(px),left),keepInside(y(pz),top));
+  g.rotate(heading);
+  g.beginPath();
+  g.moveTo(0,-8);g.lineTo(5.5,6);g.lineTo(0,3.8);g.lineTo(-5.5,6);g.closePath();
+  g.lineJoin='round';g.lineWidth=2;g.strokeStyle='#24342c';g.stroke();g.fill();
   g.restore();
 }
 function interactiveSites(){
-  if(medieval) return castleInside?medievalInteriorSites:discoveryInteractive(accessibleMedievalSites);
+  const accessible=worldInteractiveSites();
+  return returnPortalOpen()?[...accessible,worldReturnPortal]:accessible;
+}
+function worldInteractiveSites(){
+  if(medieval) return castleInside?[...medievalInteriorSites,...castleFinds]:discoveryInteractive(accessibleMedievalSites);
+  if(colosseumInside) return colosseumInteriorSites;
   if(cave) return caveRoom==='shelter'?shelterSites:caveSites;
+  if(roman)return discoveryInteractive(sites.filter(site=>site!==colosseumLesson).concat(colosseumDoor,romanFinds));
+  if(!hall&&!stone)return discoveryInteractive([...sites,...weimarTrainSites(),...nearbySpeakers()]);
   return discoveryInteractive(stone&&!hall?[...sites,...iceAnimals,...stoneDiscoveries]:sites);
 }
 function interactDistance(site){
-  return site.kind==='discovery-door'?4.5:site.n==='Gallisches Dorf'?3.1:site.kind==='animal'?4:site===caveDailyLife?3.5:site.kind?3:6;
+  if(site.kind==='talk')return 3.2;
+  if(site.kind==='district')return 6.6;
+  return site===worldReturnPortal?4.7:site.kind==='discovery-door'?4.5:site.n==='Gallisches Dorf'?3.1:site.kind==='world-info'&&site.z===railZ?8.5:site.kind==='animal'?4:site===caveDailyLife?3.5:site.kind?3:6;
 }
 function moveTraveler(dx,dz){
   const nx = px+dx, nz = pz+dz;
-  if(examMode){px=Math.max(-2.5,Math.min(2.5,nx));pz=Math.max(0,Math.min(examStep*6+5.0,nz));}else if(discoveryInside){if(discoveryPass(nx,nz)){px=nx;pz=nz;}}else if(Math.abs(nx)<(hall?22:medieval?medievalBoundary:66)&&Math.abs(nz)<(hall?22:medieval?medievalBoundary:66)&&(hall||stone||roman||medieval||Math.abs(nx-32)>3||Math.abs(nz-12)<3||Math.abs(nz-42)<3||Math.abs(nz+35)<3)&&(!hall||hallPass(nx,nz))&&(!stone||stonePass(nx,nz))&&(stone||medieval||!sites.some(s=>s.n!=='Gallisches Dorf'&&s.n!=='Circus Maximus'&&Math.abs(nx-s.x)<(s.kind?.65:3.45)&&Math.abs(nz-s.z)<(s.kind?.65:2.95)))&&(!roman||(villagePass(nx,nz)&&arenaPass(nx,nz)&&aqueductPass(nx,nz)))&&(hall||roman||stone||medieval||weimarPass(nx,nz))&&(!medieval||medievalPass(nx,nz))&&discoveryPass(nx,nz)){px=nx;pz=nz;}
+  if(colosseumInside&&!examMode){if(colosseumInteriorPass(nx,nz)){px=nx;pz=nz;}return;}
+  if(examMode){px=Math.max(-2.5,Math.min(2.5,nx));pz=Math.max(0,Math.min(examStep*6+5.0,nz));}else if(discoveryInside){if(discoveryPass(nx,nz)){px=nx;pz=nz;}}else if((Math.abs(nx)<(hall?22:medieval?medievalBoundary:66)||(inWeimar()&&inExtension(nx,nz)))&&Math.abs(nz)<(hall?22:medieval?medievalBoundary:66)&&(hall||stone||roman||medieval||Math.abs(nx-32)>3||Math.abs(nz-12)<3||Math.abs(nz-42)<3||Math.abs(nz+35)<3)&&(!hall||hallPass(nx,nz))&&(!stone||stonePass(nx,nz))&&(stone||medieval||!sites.some(s=>s.n!=='Gallisches Dorf'&&s.n!=='Circus Maximus'&&s!==colosseumLesson&&s!==thermaeLesson&&Math.abs(nx-s.x)<(s.kind?.65:3.45)&&Math.abs(nz-s.z)<(s.kind?.65:2.95)))&&(!roman||(villagePass(nx,nz)&&arenaPass(nx,nz)&&aqueductPass(nx,nz)&&romanExpansionPass(nx,nz)))&&(hall||roman||stone||medieval||weimarPass(nx,nz))&&(!medieval||medievalPass(nx,nz))&&discoveryPass(nx,nz)){px=nx;pz=nz;}
 }
-function nearest(){if(examMode)return null;return interactiveSites().filter(s=>Math.hypot(s.x-px,s.z-pz)<interactDistance(s)).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz))[0]}function loop(t){if(introActive){advanceIntro(t);requestAnimationFrame(loop);return;}let dt=Math.min((t-last)/1000,.05)||0;last=t;if(O.hidden){const oldX=px,oldZ=pz;sceneTime+=dt;if(stone&&!cave&&!discoveryInside&&!examMode)updateIceAnimals(dt);if(!hall&&!roman&&!stone&&!medieval&&!examMode)updateWagon(dt);yaw+=(!!keys.e-!!keys.q)*dt*1.5;let a=jx+!!keys.d-!!keys.a,b=jy+!!keys.w-!!keys.s;let mag=Math.hypot(a,b);if(mag>1){a/=mag;b/=mag}if(mag>.04){let target=yaw+Math.atan2(a,b);let delta=Math.atan2(Math.sin(target-heading),Math.cos(target-heading));heading+=delta*Math.min(1,dt*14)}const pace = runMode ? 1.65 : 1;
+function nearest(){if(examMode)return null;return interactiveSites().filter(s=>Math.hypot(s.x-px,s.z-pz)<interactDistance(s)).sort((a,b)=>Math.hypot(a.x-px,a.z-pz)-Math.hypot(b.x-px,b.z-pz))[0]}function loop(t){
+  requestAnimationFrame(loop);
+  advanceGame(t);
+}
+function advanceGame(t){if(introActive){advanceIntro(t);return;}
+if(worldFinale||startWorldFinale()){
+  advanceWorldFinale(last?Math.max(0,Math.min(.05,(t-last)/1000)):0);
+  last=t;draw();return;
+}
+if(menuOrbit&&!O.hidden){
+  if(t-menuLast<32){return;}
+  sceneTime+=last?Math.min(.05,(t-last)/1000):0;last=t;
+  if(!hallMotionReduced)yaw+=.052*Math.min(.05,Math.max(0,t-menuLast)/1000);
+  menuLast=t;draw();return;
+}
+let dt=Math.min((t-last)/1000,.05)||0;last=t;if(O.hidden){const oldX=px,oldZ=pz;sceneTime+=dt;if(roman&&!colosseumInside&&!examMode&&!discoveryInside)updateRomanPeople(dt);if(stone&&!cave&&!discoveryInside&&!examMode)updateIceAnimals(dt);if(inWeimar()){updateWagon(dt);updateWeimarWalkers(dt);updateWeimarTrain(dt);}yaw+=(!!keys.e-!!keys.q)*dt*1.5;let a=jx+!!keys.d-!!keys.a,b=jy+!!keys.w-!!keys.s;let mag=Math.hypot(a,b);if(mag>1){a/=mag;b/=mag}if(mag>.04){let target=yaw+Math.atan2(a,b);let delta=Math.atan2(Math.sin(target-heading),Math.cos(target-heading));heading+=delta*Math.min(1,dt*14)}const pace = runMode ? 1.65 : 1;
 const speed = inMarsh()?2.2:5.2*pace;
 const dx = (a*Math.cos(yaw)+b*Math.sin(yaw))*dt*speed;
 const dz = (-a*Math.sin(yaw)+b*Math.cos(yaw))*dt*speed;
 // Keep collision steps at most as long as a full walking frame.
 const steps = Math.max(1,Math.ceil(Math.hypot(dx,dz)/.261));
 for(let step=0;step<steps;step++) moveTraveler(dx/steps,dz/steps);
-const traveled=Math.hypot(px-oldX,pz-oldZ);walk+=traveled*(inMarsh()?2.45:1.65);gait+=(Math.min(1,traveled/(dt*speed||1))-gait)*Math.min(1,dt*11);}if(O.hidden||!lastDraw){draw();lastDraw=true}requestAnimationFrame(loop)}
+if(returnPortalOpen()&&crossedReturnPortal(oldX,oldZ)){draw();return;}
+const traveled=Math.hypot(px-oldX,pz-oldZ);walk+=traveled*(inMarsh()?2.45:1.65);gait+=(Math.min(1,traveled/(dt*speed||1))-gait)*Math.min(1,dt*11);}if(O.hidden||!lastDraw){draw();lastDraw=true}}
 function illustration(s){if(roman||stone)return `<div style="background:#e5d0a6;color:#633d2b;padding:20px;text-align:center;border-radius:12px"><div style="font-size:70px;animation:float 3s ease-in-out infinite">${s.icon}</div><b>${s.n}</b><p>Symbolische Illustration</p></div>`;let i=weimarSites.indexOf(s), symbols=['🏛️','🚂','📰','🗳️','🍞'];return `<div style="background:#e2d4b8;color:#40382b;padding:18px;text-align:center;border-radius:10px"><div style="font-size:64px;animation:float 3s ease-in-out infinite">${symbols[i]||'📜'}</div><b>${s.n}</b><div style="font-size:12px">Animierter symbolischer Bildimpuls · keine Originalquelle</div></div>`}function show(html){
   resetMovement();
   // A new scroll container discards the previous panel's momentum and scroll state.
@@ -347,12 +451,32 @@ function illustration(s){if(roman||stone)return `<div style="background:#e5d0a6;
   O.hidden=false;
   P.focus({preventScroll:true});
   P.scrollTop=0;
-}function closePanel(){resetMovement();startCompletionEffect();O.hidden=true;selectMusic(hall?'hall':era());}function oldOpenSite(s){if(s.caveAction){s.caveAction();return;}if(stone&&!cave&&s.n==='Das alltägliche Leben'){enterCave();return;}if(!hall&&!s.kind){visited.add(s.n);if(visited.size===count())document.querySelector('#progress').textContent=(roman?'🏆 Romanus – alle Lernorte besucht!':'🏆 Zeitforscher – alle Lernorte besucht!');}if(s.kind){explored.add(s.n);show(`<h2>${s.n} · ${s.year}</h2><p>${s.text}</p><p>${s.background||'Didaktische Nachbildung.'}</p><h3>Schreibmission</h3><p><b>${s.task}</b></p><button id="back">Weiter erkunden</button>`);document.querySelector('#back').onclick=closePanel;return;}if(hall){show(`<h2>${s.n}</h2><p>${(s.n==='Die Steinzeit'||s.n==='Weimarer Republik'||s.n==='Römisches Reich'||s.n==='Mittelalter')?'Historische Welt: Lernorte, Wissensfragen und Schreibmissionen.':'Dieses Zeitportal ist noch verschlossen. Die Welt wird später ergänzt.'}</p>${(s.n==='Die Steinzeit'||s.n==='Weimarer Republik'||s.n==='Römisches Reich'||s.n==='Mittelalter')?'<button id="enter">Zeitportal betreten</button>':''}<button id="back">Zurück zur Halle</button>`);document.querySelector("#back").onclick=closePanel;let e=document.querySelector("#enter");if(e)e.onclick=()=>{
+}function closePanel(allowFinale=true){if(menuOrbit){menuOrbit=false;px=0;pz=-7;yaw=heading=0;resetCamera();last=0;}resetMovement();O.hidden=true;selectMusic(hall?'hall':era(),inWeimar()&&px>=66?'Boulevard':'');if(allowFinale!==false)startWorldFinale();}function oldOpenSite(s){if(s.caveAction){s.caveAction();return;}if(stone&&!cave&&s.n==='Das alltägliche Leben'){enterCave();return;}if(!hall&&!s.kind){visited.add(s.n);if(visited.size===count())document.querySelector('#progress').textContent=(roman?'🏆 Romanus – alle Lernorte besucht!':'🏆 Zeitforscher – alle Lernorte besucht!');}if(s.kind){explored.add(s.n);show(`<h2>${s.n} · ${s.year}</h2><p>${s.text}</p><p>${s.background||'Didaktische Nachbildung.'}</p><h3>Schreibmission</h3><p><b>${s.task}</b></p><button id="back">Weiter erkunden</button>`);document.querySelector('#back').onclick=closePanel;return;}if(hall){
+  const open=portalIsOpen(s);
+  show(`<h2>${esc(s.n)}</h2><p>${open?'Historische Welt mit Lernorten und Schreibaufträgen.':weimarClassMode?'Dieses Portal ist für diese Unterrichtsrunde gesperrt. Du kannst die Weimarer Republik erkunden.':'Dieses Zeitportal ist noch verschlossen.'}</p>${open?'<button id="enter">Zeitportal betreten</button>':''}<button id="back">Zurück zur Halle</button>`);
+  document.querySelector('#back').onclick=closePanel;
+  if(open)document.querySelector('#enter').onclick=()=>{
   switchWorld(false,s.n==='Römisches Reich',s.n==='Die Steinzeit',s.n==='Mittelalter');
   beginIntro(era());
 };return;}show(`<h2>${s.n} · ${s.year}</h2>${illustration(s)}<p>${s.text}</p><h3>Historischer Hintergrund</h3><p>${s.extra[0]}</p><div class="source"><b>Lernmaterial</b><p>${s.material}</p>${s.extra[1]}</div><p><b>${s.q}</b></p><div id="answers"></div><p id="feedback" aria-live="polite"></p>${visited.size===count()?'<p class="good">🏆 Achievement: Zeitforscher – alle Lernorte besucht!</p>':''}<h3>Schreibmission – Geschichtsheft</h3><p>Notiere Datum und Überschrift. Bearbeite die Aufgaben in ganzen Sätzen.</p><ol>${s.extra[2].map(t=>`<li><b>${t}</b></li>`).join('')}</ol><p><b>Zusatz:</b> ${s.task}</p><button id="back">Zurück zur Welt</button>`);s.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{b.className=i===s.correct?'good':'bad';document.querySelector('#feedback').textContent=i===s.correct?'Richtig! Wissensfrage gelöst. Bearbeite nun die Schreibmission im Heft.':'Noch nicht richtig. Lies den Text erneut.';if(i===s.correct){done.add(s.n);document.querySelector('#progress').textContent=(visited.size===count()?'🏆 Zeitforscher · ':'')+'Gelöst: '+done.size+' / '+count();}};document.querySelector('#answers').append(b)});document.querySelector('#back').onclick=closePanel}
-function use(){if(examMode){examQuestion();return;}let s=nearest();if(s)openSite(s);else document.querySelector('#hint').textContent='Gehe näher heran.'}document.querySelector('#use').onclick=use;document.querySelector('#returnHall').onclick=()=>switchWorld(true);document.querySelector('#journal').onclick=()=>{if(roman||stone){show('<h2>Forschertagebuch · Zeitreise</h2><p>'+done.size+' / 8 gelöst · '+visited.size+' / 8 besucht</p>'+sites.map(s=>'<p>'+(done.has(s.n)?'✓':'○')+' '+s.n+'</p>').join('')+'<button id="back">Weiter</button>');document.querySelector('#back').onclick=closePanel;return;}if(hall){show('<h2>Forschertagebuch</h2><p>Weimarer Republik: '+done.size+' / 5 Wissensfragen gelöst.</p><button id="back">Zurück</button>');document.querySelector('#back').onclick=closePanel;return;}show('<h2>Forschertagebuch</h2><p>'+done.size+' von 5 Lernorten mit gelöster Wissensfrage.</p>'+sites.filter(s=>!s.kind).map(s=>'<p>'+(done.has(s.n)?'✓':'○')+' '+s.n+' – '+s.year+'</p>').join('')+'<h3>Fundstücke und Begegnungen</h3><p>'+explored.size+' / '+discoveries.length+'</p>'+discoveries.map(s=>'<p>'+(explored.has(s.n)?'✓':'○')+' '+s.n+'</p>').join('')+(done.size===count()?'<p><b>Alle Wissensfragen gelöst!</b> Beurteile im Heft: Welche Krise war deiner Meinung nach besonders gefährlich für die junge Republik? Begründe.</p>':'')+'<button id="back">Weiter erkunden</button>');document.querySelector('#back').onclick=closePanel};const pad = document.querySelector('#pad'), stick = document.querySelector('#stick');
+let approachHintUntil=0;
+function use(){if(introActive||worldFinale||!O.hidden)return;if(examMode){examQuestion();return;}let s=nearest();if(s)openSite(s);else approachHintUntil=sceneTime+3}document.querySelector('#use').onclick=use;document.querySelector('#returnHall').onclick=()=>switchWorld(true);document.querySelector('#journal').onclick=()=>{if(roman||stone){show('<h2>Forschertagebuch · Zeitreise</h2><p>'+done.size+' / 8 gelöst · '+visited.size+' / 8 besucht</p>'+sites.map(s=>'<p>'+(done.has(s.n)?'✓':'○')+' '+s.n+'</p>').join('')+'<button id="back">Weiter</button>');document.querySelector('#back').onclick=closePanel;return;}if(hall){show('<h2>Forschertagebuch</h2><p>Weimarer Republik: '+done.size+' / 5 Wissensfragen gelöst.</p><button id="back">Zurück</button>');document.querySelector('#back').onclick=closePanel;return;}show('<h2>Forschertagebuch</h2>'+districtJournal()+'<p>'+done.size+' von 5 Lernorten mit gelöster Wissensfrage.</p>'+sites.filter(s=>!s.kind).map(s=>'<p>'+(done.has(s.n)?'✓':'○')+' '+s.n+' – '+s.year+'</p>').join('')+'<h3>Fundstücke und Begegnungen</h3><p>'+explored.size+' / '+discoveries.length+'</p>'+discoveries.map(s=>'<p>'+(explored.has(s.n)?'✓':'○')+' '+s.n+'</p>').join('')+(done.size===count()?'<p><b>Alle Wissensfragen gelöst!</b> Beurteile im Heft: Welche Krise war deiner Meinung nach besonders gefährlich für die junge Republik? Begründe.</p>':'')+'<button id="back">Weiter erkunden</button>');document.querySelector('#back').onclick=closePanel};const pad = document.querySelector('#pad'), stick = document.querySelector('#stick');
 const cross = document.querySelector('#cross'), touchMode = document.querySelector('#touchMode');
+const controlLayer=document.querySelector('#gameControls');
+try{controlLayer.classList.toggle('mirror',localStorage.getItem('chronos-mirror')==='true');}catch{}
+function fitGameControls(){
+  const viewport=window.visualViewport;
+  if(!viewport||!controlLayer)return;
+  controlLayer.classList.toggle('compact-controls',viewport.height<490);
+  controlLayer.style.width=viewport.width+'px';
+  controlLayer.style.height=viewport.height+'px';
+  controlLayer.style.transform=`translate(${viewport.offsetLeft}px,${viewport.offsetTop}px)`;
+}
+window.visualViewport?.addEventListener('resize',fitGameControls);
+window.visualViewport?.addEventListener('scroll',fitGameControls);
+window.addEventListener('resize',fitGameControls);
+fitGameControls();
+
 const touchKeys = new Map(), desktopKeys = new Set();
 const arrowKeys = {ArrowUp:'w', ArrowDown:'s', ArrowLeft:'a', ArrowRight:'d'};
 const cameraPointers = new Map();
@@ -393,7 +517,7 @@ pad.addEventListener('pointerdown', event => {
   if (!O.hidden || jid !== null || event.button !== 0) return;
   event.preventDefault();
   jid = event.pointerId;
-  pad.setPointerCapture(jid);
+  try{pad.setPointerCapture(jid);}catch{resetStick();return;}
   moveStick(event);
 });
 pad.addEventListener('pointermove', event => {
@@ -407,7 +531,7 @@ for (const type of ['pointerup','pointercancel','lostpointercapture']) {
 const runButton = document.querySelector('#runMode');
 let runMode = false;
 function toggleRunMode(){
-  if(introActive || !O.hidden) return;
+  if(introActive || worldFinale || !O.hidden) return;
   runMode = !runMode;
   runButton.setAttribute('aria-pressed',String(runMode));
   runButton.textContent = runMode ? 'Laufen: an' : 'Laufen: aus';
@@ -440,8 +564,10 @@ document.querySelectorAll('[data-k]').forEach(button => {
 function movementKey(event) {
   return arrowKeys[event.key] || event.key.toLowerCase();
 }
+document.querySelector('#skipFinale').onclick=()=>finishWorldFinale(true);
 window.addEventListener('keydown', event => {
-  if (introActive || !O.hidden || event.altKey || event.ctrlKey || event.metaKey ||
+  if(worldFinale&&event.key==='Escape'){finishWorldFinale(true);return;}
+  if (introActive || worldFinale || !O.hidden || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest?.('input, textarea, select, [contenteditable=true]')) return;
   const key = movementKey(event);
   if (key === 'f' && !event.repeat) use();
@@ -469,7 +595,7 @@ document.querySelector('#resetCamera').addEventListener('click',()=>{
   resetCamera();
 });
 C.addEventListener('pointerdown',event=>{
-  if(!O.hidden||event.button!==0||cameraPointers.size>=2) return;
+  if(introActive||worldFinale||!O.hidden||event.button!==0||cameraPointers.size>=2) return;
   cameraPointers.set(event.pointerId,{x:event.clientX,y:event.clientY,sx:event.clientX,sy:event.clientY,moved:false});
   C.setPointerCapture(event.pointerId);
   if(cameraPointers.size===2) {
@@ -505,13 +631,44 @@ C.addEventListener('pointerup',event=>{
 for(const type of ['pointercancel','lostpointercapture']) {
   C.addEventListener(type,event=>{cameraPointers.delete(event.pointerId);pinchDistance=0;});
 }
-for (const type of ['blur','pagehide','orientationchange','resize']) {
+window.addEventListener('pointerup',event=>{
+  if(event.pointerId===jid)resetStick();
+  cameraPointers.delete(event.pointerId);
+  const key=touchKeys.get(event.pointerId);
+  if(key){touchKeys.delete(event.pointerId);updateKey(key);}
+});
+for (const type of ['blur','pagehide','pageshow','orientationchange','resize']) {
   window.addEventListener(type,resetMovement);
 }
 document.addEventListener('visibilitychange',() => {
   resetMovement();
   last = 0;
 });
+// Back up touch-action on Safari. Only cancel repeated taps in the same
+// spot; dragging, camera pinching and text-field gestures keep their behavior.
+let tapStart=null, previousTap=null;
+document.addEventListener('touchstart',event=>{
+  const [touch]=event.touches;
+  tapStart=event.touches.length===1&&event.target===C
+    ? {x:touch.clientX,y:touch.clientY} : null;
+  if(!tapStart)previousTap=null;
+},{passive:true});
+document.addEventListener('touchend',event=>{
+  const [touch]=event.changedTouches;
+  if(!tapStart||event.touches.length||Math.hypot(touch.clientX-tapStart.x,touch.clientY-tapStart.y)>12){
+    tapStart=previousTap=null;
+    return;
+  }
+  const now=event.timeStamp;
+  if(previousTap&&now-previousTap.time<320&&Math.hypot(touch.clientX-previousTap.x,touch.clientY-previousTap.y)<24){
+    if(event.cancelable)event.preventDefault();
+    previousTap=null;
+  }else{
+    previousTap={x:touch.clientX,y:touch.clientY,time:now};
+  }
+  tapStart=null;
+},{passive:false});
+document.addEventListener('touchcancel',()=>{tapStart=previousTap=null;},{passive:true});
 let examMode=false,examStep=0,examList=[],examErrors=0;
 const openedGates=new Map();
 function examScene(){
@@ -531,9 +688,10 @@ function examScene(){
     }
   }
 }
-function examQuestion(){if(examStep===examList.length){if(pz<examStep*6-1){show('<h2>Fast geschafft!</h2><p>Gehe bis zum Ende des Pfades.</p><button onclick="closePanel()">Weiter</button>');return;}award();let code=(medieval?'MIT':stone?'STE':roman?'ROM':'WEI')+'-'+examList.length+'-'+examErrors+'-'+Date.now().toString(36).toUpperCase();show(`<h2>🏆 Prüfung abgeschlossen</h2><p>Alle ${examList.length} Fragen richtig beantwortet. Fehlversuche: ${examErrors}.</p><p>In der Halle wartet dein Erinnerungsstück: <strong>${hallCollection[era()].name}</strong>. Neben dem Portal steht dein Pokal.</p><button onclick="switchWorld(true)">Zur Halle der Zeit</button><p>Dein Abschlusscode: <b>${code}</b></p><p>Der Code ist ein Lernnachweis, kein manipulationssicheres Zertifikat.</p><button onclick="saveMenu()">🏆 Pokal ansehen und speichern</button><button id="copyCode">Code kopieren</button><button id="mailCode">Schulportal öffnen</button><button onclick="switchWorld(false,roman,stone,medieval)">Zur Welt</button>`);document.querySelector('#copyCode').onclick=()=>navigator.clipboard?.writeText(code).catch(()=>alert(code));document.querySelector('#mailCode').onclick=()=>window.open('https://hs-sophiescholl.net','_blank');return;}if(Math.abs(pz-(examStep*6+5))>2.5){show('<p>Gehe näher zum nächsten Tor.</p><button onclick="closePanel()">Weiter</button>');return;}let q=examList[examStep];show(`<h2>Prüfung ${examStep+1} / ${examList.length}</h2><p><b>${q.q}</b></p><div id="examAnswers"></div><p id="examFeedback"></p><button onclick="closePanel()">Zurück zum Pfad</button>`);q.a.map((a,i)=>({a,i})).sort(()=>Math.random()-.5).forEach(({a,i})=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(i===q.correct){openedGates.set(examStep,sceneTime);examStep++;closePanel();document.querySelector('#progress').textContent='Prüfung: '+examStep+' / '+examList.length;}else{examErrors++;b.className='bad';document.querySelector('#examFeedback').textContent='Noch nicht richtig. Versuche es erneut.'}};document.querySelector('#examAnswers').append(b)});}
-document.querySelector('#exam').onclick=()=>{if(examMode)return;if(visited.size<count()||done.size<count()||!allWritten()){show('<h2>Prüfungspfad</h2><p>Bearbeite zuerst alle Hauptlernorte einschließlich Schreibaufgaben und Heftsicherung.</p><button onclick="closePanel()">Weiter</button>');return;}examList=sites.filter(s=>!s.kind);examStep=examErrors=0;openedGates.clear();resetCamera();examMode=true;cave=false;castleInside=false;discoveryInside=false;px=yaw=heading=0;pz=hall?-7:medieval?-11:0;document.querySelector('#progress').textContent='Prüfung: 0 / '+examList.length;closePanel();};
+function examQuestion(){if(examStep===examList.length){if(pz<examStep*6-1){show('<h2>Fast geschafft!</h2><p>Gehe bis zum Ende des Pfades.</p><button onclick="closePanel()">Weiter</button>');return;}award();let code=(medieval?'MIT':stone?'STE':roman?'ROM':'WEI')+'-'+examList.length+'-'+examErrors+'-'+Date.now().toString(36).toUpperCase();show(`<h2>🏆 Prüfung abgeschlossen</h2><p>Alle ${examList.length} Fragen richtig beantwortet. Fehlversuche: ${examErrors}.</p><p>Deine Urkunde ist freigeschaltet. Das Abschlussportal und deine Hallenbelohnung findest du über die Kartenmitte der Welt.</p><button onclick="switchWorld(false,roman,stone,medieval)">Zum Abschlussportal in der Welt</button><p>Dein Abschlusscode: <b>${code}</b></p><p>Der Code ist ein Lernnachweis, kein manipulationssicheres Zertifikat.</p><button onclick="saveMenu()">🏆 Pokal ansehen und speichern</button><button id="copyCode">Code kopieren</button><button id="mailCode">Schulportal öffnen</button><button onclick="switchWorld(false,roman,stone,medieval)">Zur Welt</button>`);document.querySelector('#copyCode').onclick=()=>navigator.clipboard?.writeText(code).catch(()=>alert(code));document.querySelector('#mailCode').onclick=()=>window.open('https://hs-sophiescholl.net','_blank');return;}if(Math.abs(pz-(examStep*6+5))>2.5){show('<p>Gehe näher zum nächsten Tor.</p><button onclick="closePanel()">Weiter</button>');return;}let q=examList[examStep];show(`<h2>Prüfung ${examStep+1} / ${examList.length}</h2><p><b>${q.q}</b></p><div id="examAnswers"></div><p id="examFeedback"></p><button onclick="closePanel()">Zurück zum Pfad</button>`);q.a.map((a,i)=>({a,i})).sort(()=>Math.random()-.5).forEach(({a,i})=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(i===q.correct){openedGates.set(examStep,sceneTime);examStep++;closePanel();document.querySelector('#progress').textContent='Prüfung: '+examStep+' / '+examList.length;}else{examErrors++;b.className='bad';document.querySelector('#examFeedback').textContent='Noch nicht richtig. Versuche es erneut.'}};document.querySelector('#examAnswers').append(b)});}
+document.querySelector('#exam').onclick=()=>{if(examMode)return;if(visited.size<count()||done.size<count()||!allWritten()){show('<h2>Prüfungspfad</h2><p>Bearbeite zuerst alle Hauptlernorte einschließlich Schreibaufgaben und Heftsicherung.</p><button onclick="closePanel()">Weiter</button>');return;}examList=sites.filter(s=>!s.kind);examStep=examErrors=0;openedGates.clear();resetCamera();examMode=true;cave=false;castleInside=false;discoveryInside=false;colosseumInside=false;px=yaw=heading=0;pz=hall?-7:medieval?-11:0;document.querySelector('#progress').textContent='Prüfung: 0 / '+examList.length;closePanel();};
 function profile(){
+  if(hall&&!menuOrbit){menuOrbit=true;menuLast=last;px=0;pz=-4.5;}
   show(`<h1>CHRONOS</h1><h2>Wer reist durch die Zeit?</h2>
   <p>Wähle eine Figur. Kleidung und Aussehen begleiten dich durch alle Epochen.</p>
   <fieldset class="traveler-picks"><legend>Spielfigur</legend><div class="traveler-grid">
@@ -543,8 +701,19 @@ function profile(){
     <strong>${person.name}</strong><span>${person.age}</span><small>${person.style}</small>
   </label>`).join('')}</div></fieldset>
   <label>Spielname (freiwillig)<input id="pn" maxlength="30" autocomplete="off"></label>
-  <p><label>Grafik <select id="pq"><option value="2">Scharf</option><option value="1.3">Flüssig (Standard)</option></select></label></p>
+  <button type="button" id="mirrorChoice"></button><p><label>Grafik <select id="pq"><option value="2">Scharf</option><option value="1.3">Flüssig (Standard)</option></select></label></p>
   <button id="start">Weiter zur Zeitreise</button><button onclick="loadSave()">Vorhandenen Spielstand laden</button>`);
+  const mirror=document.querySelector('#mirrorChoice');
+  function showSide(){
+    const right=controlLayer.classList.contains('mirror');
+    mirror.textContent=right?'Joystick rechts · Nach links wechseln':'Joystick links · Nach rechts wechseln';
+    mirror.setAttribute('aria-pressed',String(right));
+  }
+  mirror.onclick=()=>{
+    resetMovement();controlLayer.classList.toggle('mirror');showSide();
+    try{localStorage.setItem('chronos-mirror',String(controlLayer.classList.contains('mirror')));}catch{}
+  };
+  showSide();
   for(const [id,person] of Object.entries(travelers)) travelerPortrait(document.querySelector('#portrait-'+id),person);
   document.querySelector('#pn').value=playerName;
   document.querySelector('#pq').value=String(quality);
@@ -555,24 +724,54 @@ function profile(){
     quality=Number(document.querySelector('#pq').value);
     document.querySelector('#playerLabel').textContent=playerName;
     resize();
-    closePanel();
+    travelerBiography();
+  };
+}
+let menuLast=0;
+function travelerBiography(){
+  const person=travelers[travelerId];
+  show(`<article class="traveler-biography"><img src="assets/portraet-${travelerId}.jpg" alt="Porträt von ${esc(person.name)}">
+    <div><h2>${esc(person.name)}</h2><p>${esc(biographies[travelerId])}</p>
+    <button id="leaveProfile">${classroomStartPending?'Weimarer Republik betreten':'Mission beginnen'}</button><button type="button" onclick="profile()">Andere Figur wählen</button></div></article>`);
+  document.querySelector('#leaveProfile').onclick=()=>{
+    if(classroomStartPending){
+      classroomStartPending=false;
+      switchWorld(false);
+      beginIntro('weimar');
+    }else closePanel();
   };
 }
 const eraKeys=['stone','rome','weimar','egypt','medieval','industry','ww1','ns','future'];
 const eraTitles={stone:'Die Steinzeit',rome:'Römisches Reich',weimar:'Weimarer Republik',medieval:'Mittelalter'};
 let awards={},otherWorlds={};
 function award(){let k=era();if(!awards[k])awards[k]={date:new Date().toISOString(),errors:examErrors};}
-function snapshot(){return {writing,format:'CHRONOS',version:1,player:{name:playerName,female:!!travelers[travelerId].female,quality,traveler:travelerId},world:hall?'hall':era(),position:{px,pz,yaw,heading,cave,caveRoom,castleInside,discoveryInside},exam:{active:examMode,step:examStep,errors:examErrors},worlds:{...otherWorlds,medieval:{done:[...medievalDone],visited:[...medievalVisited]},stone:{done:[...stoneDone],visited:[...stoneVisited]},rome:{done:[...romanDone],visited:[...romanVisited]},weimar:{done:[...weimarDone],visited:[...weimarVisited],explored:[...explored]}},awards};}
+function snapshot(){return {writing,format:'CHRONOS',version:1,player:{name:playerName,female:!!travelers[travelerId].female,quality,traveler:travelerId},world:hall?'hall':era(),position:{px,pz,yaw,heading,cave,caveRoom,castleInside,discoveryInside,colosseumInside},exam:{active:examMode,step:examStep,errors:examErrors},worlds:{...otherWorlds,medieval:{done:[...medievalDone],visited:[...medievalVisited]},stone:{done:[...stoneDone],visited:[...stoneVisited]},rome:{done:[...romanDone],visited:[...romanVisited]},weimar:{done:[...weimarDone],visited:[...weimarVisited],explored:[...explored]}},awards,finales:{revealed:[...finaleRevealed],claimed:[...hallRewardsClaimed]}};}
 function downloadFile(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
 function safeName(){return (playerName||'Zeitforscher').replace(/[^\p{L}\p{N}_-]/gu,'_').slice(0,30);}
 function saveFile(){downloadFile(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),'CHRONOS_'+safeName()+'_Spielstand.json');}
-function loadSave(){let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{if(!f.files[0])return;if(f.files[0].size>1000000)throw Error();let d=JSON.parse(await f.files[0].text());if(d.format!=='CHRONOS'||d.version!==1||!d.worlds||!d.player||!['hall','rome','weimar','stone','medieval'].includes(d.world))throw Error();let fill=(set,arr,allowed)=>{set.clear();if(Array.isArray(arr))arr.filter(x=>allowed.includes(x)).forEach(x=>set.add(x));};fill(medievalDone,d.worlds.medieval?.done,medievalSites.map(s=>s.n));fill(medievalVisited,d.worlds.medieval?.visited,medievalSites.map(s=>s.n));fill(stoneDone,d.worlds.stone?.done,stoneSites.map(s=>s.n));fill(stoneVisited,d.worlds.stone?.visited,stoneSites.map(s=>s.n));let r=d.worlds.rome||{},w=d.worlds.weimar||{};fill(romanDone,r.done,romanSites.map(s=>s.n));fill(romanVisited,r.visited,romanSites.map(s=>s.n));fill(weimarDone,w.done,weimarSites.filter(s=>!s.kind).map(s=>s.n));fill(weimarVisited,w.visited,weimarSites.filter(s=>!s.kind).map(s=>s.n));fill(explored,w.explored,discoveries.map(s=>s.n));writing=cleanWriting(d.writing);otherWorlds={...d.worlds};awards={};for(let k of eraKeys){let a=d.awards?.[k];if(a&&typeof a.date==='string'&&Number.isFinite(Date.parse(a.date)))awards[k]={date:a.date,errors:Math.max(0,Number(a.errors)||0)};}playerName=typeof d.player.name==='string'?d.player.name.slice(0,30):'';travelerId=savedTraveler(d.player);quality=d.player.quality===2?2:1.3;switchWorld(d.world==='hall',d.world==='rome',d.world==='stone',d.world==='medieval');let p=d.position||{},num=(v,max)=>Number.isFinite(v)?Math.max(-max,Math.min(max,v)):0;px=num(p.px,hall?22:medieval?medievalBoundary:66);pz=num(p.pz,hall?22:medieval?medievalBoundary:66);yaw=num(p.yaw,10000);heading=num(p.heading,10000);if(stone&&p.cave&&!d.exam?.active){cave=true;caveRoom=d.position?.caveRoom==='shelter'?'shelter':'gallery';px=Math.max(-10,Math.min(10,px));pz=Math.max(-13.5,Math.min(13.5,pz));if(!stonePass(px,pz)){px=0;pz=-9;}}if(medieval&&p.castleInside&&!d.exam?.active){castleInside=true;if(!medievalPass(px,pz)){px=0;pz=-7;}}if(p.discoveryInside&&currentDiscovery()&&!cave&&!castleInside&&!d.exam?.active){discoveryInside=true;if(!discoveryPass(px,pz)){px=0;pz=-5.4;}}if(hall&&Math.hypot(px,pz)<3.1){px=0;pz=-7;}if(!hall&&d.exam?.active){openedGates.clear();examList=sites.filter(s=>!s.kind);examStep=Math.max(0,Math.min(examList.length,Math.floor(Number(d.exam.step)||0)));examErrors=Math.max(0,Math.floor(Number(d.exam.errors)||0));examMode=true;px=num(px,2.5);pz=Math.max(0,Math.min(examStep*6+5,pz));document.querySelector('#progress').textContent='Prüfung: '+examStep+' / '+examList.length;}document.querySelector('#playerLabel').textContent=playerName;resize();closePanel();}catch(e){alert('Spielstand konnte nicht geladen werden. Bitte eine gültige CHRONOS-Datei auswählen.');}};f.click();}
-function saveMenu(){show('<h2>Mein Zeitreiseprofil</h2><p>Speichere eine Datei für alle Epochen. Verschiebe sie in deinen persönlichen Ordner in der Dateien-App. Beim nächsten Start kannst du sie laden.</p><button onclick="saveFile()">Spielstand speichern (.json)</button><button onclick="loadSave()">Spielstand laden</button><h3>Meine Pokale</h3>'+Object.entries(eraTitles).map(([k,t])=>'<p>'+ (awards[k]?'🏆':'🔒')+' '+t+' · '+(k==='medieval'?medievalDone.size+'/'+medievalSites.length:k==='stone'?stoneDone.size+'/'+stoneSites.length:k==='rome'?romanDone.size+'/'+romanSites.filter(s=>!s.kind).length:weimarDone.size+'/5')+' Wissensfragen</p>'+(awards[k]?'<button onclick="certificate(\''+k+'\')">Pokalurkunde ansehen</button>':'')).join('')+'<p>🏆 Gesamtpokal: '+eraKeys.filter(k=>awards[k]).length+' / '+eraKeys.length+' Portale abgeschlossen. Weitere Welten folgen.</p>'+(eraKeys.every(k=>awards[k])?'<button onclick="certificate(\'all\')">Gesamtpokal ansehen</button>':'')+'<button onclick="closePanel()">Weiterspielen</button>');}
+function loadSave(){let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{if(!f.files[0])return;if(f.files[0].size>1000000)throw Error();let d=JSON.parse(await f.files[0].text());if(d.format!=='CHRONOS'||d.version!==1||!d.worlds||!d.player||!['hall','rome','weimar','stone','medieval'].includes(d.world))throw Error();if(weimarClassMode&&d.world!=='weimar'&&d.world!=='hall'){
+  d.world='weimar';
+  d.position={};
+  d.exam=null;
+}classroomStartPending=false;let fill=(set,arr,allowed)=>{set.clear();if(Array.isArray(arr))arr.filter(x=>allowed.includes(x)).forEach(x=>set.add(x));};fill(medievalDone,d.worlds.medieval?.done,medievalSites.map(s=>s.n));fill(medievalVisited,d.worlds.medieval?.visited,medievalSites.map(s=>s.n));fill(stoneDone,d.worlds.stone?.done,stoneSites.map(s=>s.n));fill(stoneVisited,d.worlds.stone?.visited,stoneSites.map(s=>s.n));let r=d.worlds.rome||{},w=d.worlds.weimar||{};fill(romanDone,r.done,romanSites.map(s=>s.n));fill(romanVisited,r.visited,romanSites.map(s=>s.n));fill(weimarDone,w.done,weimarSites.filter(s=>!s.kind).map(s=>s.n));fill(weimarVisited,w.visited,weimarSites.filter(s=>!s.kind).map(s=>s.n));fill(explored,w.explored,[...discoveries,...additions].map(s=>s.n));writing=cleanWriting(d.writing);restoreFinaleProgress(d.finales);otherWorlds={...d.worlds};awards={};for(let k of eraKeys){let a=d.awards?.[k];if(a&&typeof a.date==='string'&&Number.isFinite(Date.parse(a.date)))awards[k]={date:a.date,errors:Math.max(0,Number(a.errors)||0)};}playerName=typeof d.player.name==='string'?d.player.name.slice(0,30):'';travelerId=savedTraveler(d.player);quality=d.player.quality===2?2:1.3;switchWorld(d.world==='hall',d.world==='rome',d.world==='stone',d.world==='medieval');let p=d.position||{},num=(v,max)=>Number.isFinite(v)?Math.max(-max,Math.min(max,v)):0;px=num(p.px,hall?22:medieval?medievalBoundary:inWeimar()&&inExtension(p.px,p.pz)?116:66);pz=num(p.pz,hall?22:medieval?medievalBoundary:66);yaw=num(p.yaw,10000);heading=num(p.heading,10000);if(roman&&p.colosseumInside&&!d.exam?.active){colosseumInside=true;if(!colosseumInteriorPass(px,pz)){px=0;pz=-10.7;}}if(stone&&p.cave&&!d.exam?.active){cave=true;caveRoom=d.position?.caveRoom==='shelter'?'shelter':'gallery';px=Math.max(-10,Math.min(10,px));pz=Math.max(-13.5,Math.min(13.5,pz));if(!stonePass(px,pz)){px=0;pz=-9;}}if(medieval&&p.castleInside&&!d.exam?.active){castleInside=true;if(!medievalPass(px,pz)){px=0;pz=-7;}}if(p.discoveryInside&&currentDiscovery()&&!cave&&!castleInside&&!d.exam?.active){discoveryInside=true;if(!discoveryPass(px,pz)){px=0;pz=-5.4;}}if(inWeimar()&&!d.exam?.active&&roadBlocked(px,pz)){
+    const startX=px,startZ=pz;
+    let placed=false;
+    for(let distance=.5;distance<=10&&!placed;distance+=.5){
+      for(const [x,z] of [[startX-distance,startZ],[startX+distance,startZ],[startX,startZ-distance],[startX,startZ+distance]]){
+        if(!weimarPass(x,z)||Math.abs(z)>=66||x<=-66||(x>=66&&!inExtension(x,z)))continue;
+        if(sites.some(site=>Math.abs(site.x-x)<3.5&&Math.abs(site.z-z)<3))continue;
+        px=x;pz=z;placed=true;break;
+      }
+    }
+    if(!placed){px=0;pz=0;}
+  }
+  if(hall&&Math.hypot(px,pz)<3.1){px=0;pz=-7;}if(!hall&&d.exam?.active){openedGates.clear();examList=sites.filter(s=>!s.kind);examStep=Math.max(0,Math.min(examList.length,Math.floor(Number(d.exam.step)||0)));examErrors=Math.max(0,Math.floor(Number(d.exam.errors)||0));examMode=true;px=num(px,2.5);pz=Math.max(0,Math.min(examStep*6+5,pz));document.querySelector('#progress').textContent='Prüfung: '+examStep+' / '+examList.length;}document.querySelector('#playerLabel').textContent=playerName;resize();closePanel();}catch(e){alert('Spielstand konnte nicht geladen werden. Bitte eine gültige CHRONOS-Datei auswählen.');}};f.click();}
+function saveMenu(){show('<h2>Mein Zeitreiseprofil</h2><p>Speichere eine Datei für alle Epochen. Verschiebe sie in deinen persönlichen Ordner in der Dateien-App. Beim nächsten Start kannst du sie laden.</p><button onclick="saveFile()">Spielstand speichern (.json)</button><button onclick="loadSave()">Spielstand laden</button><h3>Erinnerungsstücke in der Halle</h3>'+Object.entries(hallCollection).map(([k,item])=>'<p>'+(hallRewardsClaimed.has(k)?'✓ ':'🔒 ')+esc(item.name)+'</p>').join('')+'<h3>Urkunden aus dem Prüfungspfad</h3>'+Object.entries(eraTitles).map(([k,t])=>'<p>'+ (awards[k]?'🏆':'🔒')+' '+t+' · '+(k==='medieval'?medievalDone.size+'/'+medievalSites.length:k==='stone'?stoneDone.size+'/'+stoneSites.length:k==='rome'?romanDone.size+'/'+romanSites.filter(s=>!s.kind).length:weimarDone.size+'/5')+' Wissensfragen</p>'+(awards[k]?'<button onclick="certificate(\''+k+'\')">Prüfungsurkunde ansehen</button>':'')).join('')+'<p>🏆 Gesamtpokal: '+eraKeys.filter(k=>awards[k]).length+' / '+eraKeys.length+' Portale abgeschlossen. Weitere Welten folgen.</p>'+(eraKeys.every(k=>awards[k])?'<button onclick="certificate(\'all\')">Gesamtpokal ansehen</button>':'')+'<button onclick="closePanel()">Weiterspielen</button>');}
 function certificate(k){if(k==='all'?!eraKeys.every(x=>awards[x]):!awards[k])return;let cv=document.createElement('canvas');cv.width=1600;cv.height=1130;let c=cv.getContext('2d');c.fillStyle='#f8efd9';c.fillRect(0,0,1600,1130);c.strokeStyle='#a57b35';c.lineWidth=12;c.strokeRect(45,45,1510,1040);c.lineWidth=2;c.strokeRect(65,65,1470,1000);c.textAlign='center';function line(t,y,size,color='#263a35'){c.fillStyle=color;c.font=`bold ${size}px Georgia`;c.fillText(t,800,y,1400);}line('C H R O N O S',160,70);line('URKUNDE DER ZEITREISE',240,40);c.fillStyle='#c69a42';c.beginPath();c.moveTo(650,300);c.lineTo(950,300);c.lineTo(920,440);c.quadraticCurveTo(800,580,680,440);c.closePath();c.fill();c.strokeStyle='#c69a42';c.lineWidth=24;for(let x of [650,950]){c.beginPath();c.arc(x,365,65,0,Math.PI*2);c.stroke();}c.fillRect(780,480,40,90);c.fillRect(700,570,200,30);line(playerName||'Zeitforscher/in',700,64);line(k==='all'?'Meister/in aller Zeitportale':eraTitles[k],790,52);line('Alle Pflichtfragen und Abschlussprüfung erfolgreich gelöst.',865,29);line(new Date(k==='all'?Date.now():awards[k].date).toLocaleDateString('de-DE'),930,30);line('Sophie-Scholl-Schule · CHRONOS Lernnachweis',1000,25);show('<h2>Deine Pokalurkunde</h2><img id="certImage" style="width:100%;height:auto" alt="Pokalurkunde"><button id="certSave">Urkunde als PNG speichern</button><button id="certPrint">Drucken / als PDF sichern</button><button onclick="window.open(\'https://hs-sophiescholl.net\',\'_blank\')">Schulportal öffnen – Datei dort anhängen</button><p>Die Urkunde ist ein Lernnachweis, kein manipulationssicheres Prüfungszeugnis.</p><button onclick="saveMenu()">Zurück</button>');document.querySelector('#certImage').src=cv.toDataURL();document.querySelector('#certSave').onclick=()=>cv.toBlob(b=>downloadFile(b,'CHRONOS_'+safeName()+'_'+k+'_Pokal.png'));document.querySelector('#certPrint').onclick=()=>window.print();}
-function portalStatus(s){let k=s.n==='Die Steinzeit'?'stone':s.n==='Römisches Reich'?'rome':s.n==='Weimarer Republik'?'weimar':s.n==='Mittelalter'?'medieval':null;return k?' · '+(awards[k]?'🏆':(k==='medieval'?medievalDone.size+'/'+medievalSites.length:k==='stone'?stoneDone.size+'/'+stoneSites.length:k==='rome'?romanDone.size+'/'+romanSites.filter(s=>!s.kind).length:weimarDone.size+'/5')):' · 🔒'}
+function portalStatus(s){if(!portalIsOpen(s))return ' · 🔒';let k=s.n==='Die Steinzeit'?'stone':s.n==='Römisches Reich'?'rome':s.n==='Weimarer Republik'?'weimar':s.n==='Mittelalter'?'medieval':null;return k?' · '+(awards[k]?'🏆':(k==='medieval'?medievalDone.size+'/'+medievalSites.length:k==='stone'?stoneDone.size+'/'+stoneSites.length:k==='rome'?romanDone.size+'/'+romanSites.filter(s=>!s.kind).length:weimarDone.size+'/5')):' · 🔒'}
 function inMarsh(){return stone&&!cave&&!discoveryInside&&!examMode&&swamp(px,pz);}
-function terrain(x,z){return stone&&!cave&&!discoveryInside&&!examMode?stoneElevation(x,z):0}
-function wildDecor(){for(let i=0;i<100;i++){let x=Math.sin(i*12.7)*96,z=Math.cos(i*8.9)*96;if(Math.hypot(x-px,z-pz)>70||Math.abs(x-32)<7||sites.some(s=>Math.hypot(x-s.x,z-s.z)<8)||Math.abs(x)<8||Math.abs(z)<7)continue;if(i%3===0)tree(x,z);else if(i%3===1)jewel(x,.35,z,.8,.55,.65,roman?'#78874c':'#527b45');else{jewel(x,.15,z,.55,.28,.4,'#a09b88');if(i%2)jewel(x+.6,.3,z,.12,.15,.12,'#e6c65b')}}for(let x=-144;x<144;x+=16)for(let z=-144;z<144;z+=16)if(Math.abs(x)>64||Math.abs(z)>64)poly([[x,-.06,z],[x+16,-.06,z],[x+16,-.06,z+16],[x,-.06,z+16]],'#84975c');}
+function terrain(x,z){if(examMode||discoveryInside||hall||cave)return 0;return stone?stoneElevation(x,z):roman||medieval?0:weimarElevation(x,z)}
+function wildDecor(){for(let i=0;i<100;i++){let x=Math.sin(i*12.7)*96,z=Math.cos(i*8.9)*96;if(inWeimar()&&!safeTree(x,z))continue;if(Math.hypot(x-px,z-pz)>70||Math.abs(x-32)<7||sites.some(s=>Math.hypot(x-s.x,z-s.z)<8)||Math.abs(x)<8||Math.abs(z)<7)continue;if(i%3===0)tree(x,z);else if(i%3===1)jewel(x,.35,z,.8,.55,.65,roman?'#78874c':'#527b45');else{jewel(x,.15,z,.55,.28,.4,'#a09b88');if(i%2)jewel(x+.6,.3,z,.12,.15,.12,'#e6c65b')}}for(let x=-144;x<144;x+=16)for(let z=-144;z<144;z+=16)if(Math.abs(x)>64||Math.abs(z)>64)poly([[x,-.06,z],[x+16,-.06,z],[x+16,-.06,z+16],[x,-.06,z+16]],'#84975c');}
 function fire(x,z){let scale=.75+.45*Math.abs(Math.sin(x*3+z));for(let i=0;i<5;i++){let a=i*1.26; jewel(x+Math.cos(a)*.55,.12,z+Math.sin(a)*.55,.22,.18,.22,'#797267')}box(x,.08,z,.8,.15,.24,'#67432b');for(let i=0;i<3;i++)jewel(x+(i-1)*.18,.35+.12*Math.sin(sceneTime*7+i),z,.19*scale,.42*scale,.19*scale,i===1?'#ffe18a':'#ef873b');}
 const caveExit={n:'Höhle verlassen',x:0,z:-13,kind:'exit',caveAction:leaveCave};
 const caveDailyLife={...stoneSites[7],x:-3.35,z:5.25,height:1.75,caveAction:null,
@@ -618,11 +817,13 @@ for(const [i,s] of stoneSites.entries()){
   iceFauna();}
 let writing={};
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function cleanWriting(v){let out={};if(v&&typeof v==='object')for(let [k,r] of Object.entries(v).slice(0,100)){if(r&&Array.isArray(r.answers))out[k]={answers:r.answers.slice(0,12).map(x=>typeof x==='string'?x.slice(0,3000):''),quiz:r.quiz===true,finished:r.finished===true};}return out}
+function cleanWriting(v){let out={};if(v&&typeof v==='object')for(let [k,r] of Object.entries(v).slice(0,350)){if(r&&Array.isArray(r.answers))out[k]={answers:r.answers.slice(0,12).map(x=>typeof x==='string'?x.slice(0,3000):''),quiz:r.quiz===true,finished:r.finished===true};}return out}
 function era(){return medieval?'medieval':stone?'stone':roman?'rome':'weimar'}
 function record(s){let k=era()+':'+s.n;return writing[k]??=( {answers:[],quiz:false,finished:false} )}
 function allWritten(){return sites.filter(s=>!s.kind).every(s=>record(s).finished)}
 const lessons={
+'Kolosseum':['Aufführungen in der Arena','Große Sitzreihen umgeben die Arena. Ein Aufzug konnte Tiere und Kulissen aus dem Untergeschoss nach oben bringen. Die heutige Spielszene zeigt einen Einzug.',''],
+'Therme':['Vom warmen zum kalten Raum','Das Wasser kam über Leitungen. Ein Feuer erwärmte Luft unter dem Boden. Thermen waren Treffpunkte, an denen Menschen badeten, sich bewegten und unterhielten.',''],
 'Wollhaarmammut':['An Kälte angepasst','Kleine Ohren verringern den Wärmeverlust. Das dichte Fell hält Wärme am Körper. Am Modell sind außerdem Rüssel und gebogene Stoßzähne zu erkennen.',''],
 'Rentier':['Breite Hufe','Breite Hufe verteilen das Gewicht auf eine größere Fläche. So sinkt das Tier weniger tief in weichen Boden oder Schnee ein.',''],
 'Wisent':['Kräftiger Vorderkörper','Das Modell zeigt einen hohen Schulterbereich, längeres Fell am Vorderkörper und zwei kurze gebogene Hörner.',''],
@@ -668,12 +869,11 @@ const crisisEvents=[
 function materialGraphic(site,lesson){
   if(site.n==='Bäckerei'){
     return `<section class="study-material">
-      <h4>Was bekommt man für 4 Millionen Mark?</h4>
-      <dl class="bread-chart">
-        <div><dt>Morgens · 1 Mio. Mark pro Brot</dt><dd><span class="bread-bar" style="--bread-width:100%" aria-hidden="true"></span><strong>4 Brote</strong></dd></div>
-        <div><dt>Abends · 2 Mio. Mark pro Brot</dt><dd><span class="bread-bar" style="--bread-width:50%" aria-hidden="true"></span><strong>2 Brote</strong></dd></div>
-      </dl>
-      <p>Vergleiche, wie viel Brot man mit demselben Geldbetrag kaufen kann. Die Preise sind Modellwerte.</p>
+      <h4>Brotpreise an einem Tag</h4>
+      <table><thead><tr><th>Zeit</th><th>Preis pro Brot</th><th>Geld im Portemonnaie</th></tr></thead>
+      <tbody><tr><td>Morgens</td><td>1 Mio. Mark</td><td>4 Mio. Mark</td></tr>
+      <tr><td>Abends</td><td>2 Mio. Mark</td><td>4 Mio. Mark</td></tr></tbody></table>
+      <p>Erfundene Beispielpreise. Auf dem Geldschein oben siehst du einen echten Nennwert aus dem Jahr 1923.</p>
     </section>`;
   }
   if(site.n==='Versammlungshaus'){
@@ -683,92 +883,122 @@ function materialGraphic(site,lesson){
     </section>`;
   }
   if(site.n==='Gallisches Dorf'){
-    return '<section class="study-material"><h4>Am Hinkelstein</h4><p>Beschreibe Zaun, Tor und Hütten des Spielmodells. Welche Spuren könnten die Pfosten eines Zauns im Boden hinterlassen?</p><p>Der Hinkelstein dient hier als Lernmarker. Viele bekannte aufgerichtete Großsteine stammen aus der Jungsteinzeit und sind älter als die gallische Eisenzeit. Die Figuren im Dorf sind erfunden.</p><p><a href="https://at.media.france.fr/sites/default/files/document/press_kit/Presskit%20Burgund-Franche-Comte%CC%81%20Kulturerbe%202020.pdf#page=12" target="_blank" rel="noopener">Archäologische Funde und Ausgrabungen in Bibracte</a> · <a href="https://www.monuments-nationaux.fr/de/content/download/9830003/file/Verkaufshandbuch%202025_compressed.pdf?inLanguage=ger-DE&amp;version=46#page=35" target="_blank" rel="noopener">Centre des monuments nationaux zu den Megalithen von Carnac</a></p></section>';
+    return '<section class="study-material"><h4>Am Hinkelstein</h4><p>Beschreibe Zaun, Tor und Hütten des Spielmodells. Welche Spuren könnten die Pfosten eines Zauns im Boden hinterlassen?</p><p>Der Hinkelstein dient hier als Lernmarker. Viele bekannte aufgerichtete Großsteine stammen aus der Jungsteinzeit und sind älter als die gallische Eisenzeit. Die Figuren im Dorf sind erfunden.</p><p><a href="https://www.bibracte.fr/bibracte-eine-gallische-stadt-unter-dem-wald" target="_blank" rel="noopener">Archäologische Funde und Ausgrabungen in Bibracte</a> </p></section>';
   }
   if(site.n==='Circus Maximus') return '<section class="study-material"><h4>Blick auf die Rennbahn</h4><p>Beobachte am Geländer die Pferde, die Räder und die Kurven. Suche die lange Mittelmauer und die Wendemarken. Das 3D-Modell ist verkleinert.</p></section>';
   if(site.kind==='animal'){
     return '';
   }
-  const info=lesson[2].trim();
+  const info=(lesson[2]||'').trim();
   if(!info||info==='Didaktische Rekonstruktion') return '';
   const steps=info.split('→').map(part=>part.trim()).filter(Boolean);
   return `<section class="study-material"><h4>${esc(lesson[0])}</h4>${steps.length>1
     ?`<ol class="study-timeline">${steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`
     :`<p>${esc(info)}</p>`}</section>`;
 }
-let pendingCelebration=null, celebration=null;
-function queueCompletionEffect(){
-  pendingCelebration={world:era(),scope:stationScope(),x:px,z:pz};
-}
-function stationScope(){
-  return cave?caveRoom:castleInside?'castle':discoveryInside?'atelier':'outdoors';
-}
-function startCompletionEffect(){
-  if(!pendingCelebration)return;
-  if(!hall&&pendingCelebration.world===era()&&pendingCelebration.scope===stationScope()){
-    celebration={...pendingCelebration,start:sceneTime};
-  }
-  pendingCelebration=null;
-}
 function learningBeacons(){
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(worldFinale)return;
+  const merged=finaleRevealed.has(era())&&fixedStationsComplete(era());
+  const inside=cave||castleInside||discoveryInside||colosseumInside;
+  const phase=hallMotionReduced?0:sceneTime;
   for(const s of interactiveSites()){
-    if(!writing[era()+':'+s.n]?.finished||s.kind==='stone-info')continue;
-    const x=s.x+1.35,z=s.z+.9,y=terrain(x,z),phase=still?0:sceneTime*2;
-    const lift=.12*Math.sin(phase), apex=(stationScope()==='outdoors'?4.5:2.4)+lift;
-    hallRing(x,z,y+.06,.78,.85,'#e6b96b',16);
-    hallRing(x,z,y+.09,.57,.62,'#ffe9a8',16);
-    jewel(x,y+.67+lift,z,.23,.36,.23,'#ffeab1');
-    for(let i=0;i<4;i++){
-      const a=i*Math.PI/2+phase*.35;
-      jewel(x+.34*Math.cos(a),y+.5+i*(apex-.6)/4+lift,z+.34*Math.sin(a),.055,.15,.055,'#f8cb79');
+    if(!writing[era()+':'+s.n]?.finished||isInformation(s)||(merged&&!s.kind))continue;
+    if(Math.hypot(s.x-px,s.z-pz)>105)continue;
+    const x=s.x+1.35,z=s.z+.9,y=terrain(x,z);
+    const height=inside?4.7:52, pulse=.95+.05*Math.sin(phase*1.1);
+    // Face the camera so the narrow beam is legible from each direction.
+    const ux=Math.cos(yaw),uz=-Math.sin(yaw);
+    const edge=(u,h)=>[x+ux*u,y+h,z+uz*u];
+    const bands=inside?[0,.52,1]:[0,.34,.72,1];
+    const layers=[
+      [.47,['#ffe8a225','#ffe8a219','#ffe8a20a']],
+      [.22,['#ffeab14d','#ffeab137','#ffeab11e']],
+      [.072,['#fff4c38f','#fff4c368','#fff4c331']]
+    ];
+    for(const [radius,colors] of layers){
+      for(let i=0;i<bands.length-1;i++){
+        const a=bands[i],b=bands[i+1];
+        const w=radius*pulse*(1-.38*a),v=radius*pulse*(1-.38*b);
+        poly([edge(-w,.18+a*height),edge(w,.18+a*height),
+              edge(v,.18+b*height),edge(-v,.18+b*height)],colors[i]);
+      }
     }
-    hallRing(x,z,y+.13,.31,.36,'#fff4c2',12);
-  }
-  if(!celebration||still||celebration.world!==era()||celebration.scope!==stationScope())return;
-  const age=sceneTime-celebration.start;
-  if(age>=10){celebration=null;return;}
-  for(let i=0;i<28;i++){
-    const t=(age+i*.173)%1.7,a=i*2.399+age*.25;
-    const x=celebration.x+Math.cos(a)*t*(.65+i%4*.19);
-    const z=celebration.z+Math.sin(a)*t*(.65+i%4*.19);
-    const y=terrain(x,z)+.08+Math.max(0,2.0*t-1.10*t*t);
-    const radius=.035+.018*(i%3);
-    jewel(x,y,z,radius,radius*1.6,radius,['#ffe3a2','#f6b95e','#d99c57'][i%3]);
+    jewel(x,y+.27,z,.115,.15,.115,'#fff4c377');
   }
 }
 function openSite(s){
+  if(s.kind==="talk"){talkTo(s);return;}
+  selectedMarker={name:s.n,until:sceneTime+3.8};
   revealSite(s);
-  if(!hall && !O.hidden) selectMusic(era(),s.n);
+  if(!hall && !O.hidden) selectMusic(era(),s.kind==='district'?'Boulevard':s.n);
 }
 function revealSite(s){
-  if(s.kind==='stone-info'){
+  if(s===worldReturnPortal){openReturnPortal();return;}
+  if(s.kind==='stone-info'||s.kind==='world-info'){
     show(`<h2>${esc(s.n)}</h2><p>${esc(s.text)}</p><button onclick="closePanel()">Weiter erkunden</button>`);
     return;
   }
-if(s.kind==='discovery-door'){enterDiscovery();return;}if(s===discoveryExit){leaveDiscovery();return;}if(s.kind==='discovery-study'){openDiscovery();return;}if(s===medievalDoor){enterMedievalCastle();return;}if(s===medievalExit){leaveMedievalCastle();return;}if(hall||s.kind==='exit'||(stone&&!cave&&s.n==='Das alltägliche Leben'))return oldOpenSite(s);let main=!s.kind,r=record(s),l=(medieval?[s.n,s.answer,'']:lessons[s.n])||[s.n,s.text|| (s.kind==='art'?'Beschreibe Tiere, Farben und Formen. Die Bedeutung der Bilder ist nicht sicher bekannt.':'Feuer spendete Wärme und Licht; Rauch war gefährlich.'),'Didaktische Rekonstruktion'];let tasks=s.extra?.[2]||[s.task||(s.kind==='art'?'Beschreibe die Höhlenbilder.':'Nenne zwei Vorteile und eine Gefahr des Feuers.')];if(s.kind==='animal'&&animalReading[s.n]?.imagined)tasks=[...tasks,animalReading[s.n].imagined];if(main)visited.add(s.n);let title=s.n;const romVisual=roman?romanMaterial(s):'';
+if(s===colosseumDoor){enterColosseum();return;}if(s===colosseumExit){leaveColosseum();return;}if(s.kind==='discovery-door'){enterDiscovery();return;}if(s===discoveryExit){leaveDiscovery();return;}if(s.kind==='discovery-study'){openDiscovery();return;}if(s===medievalDoor){enterMedievalCastle();return;}if(s===medievalExit){leaveMedievalCastle();return;}if(hall||s.kind==='exit'||(stone&&!cave&&s.n==='Das alltägliche Leben'))return oldOpenSite(s);let main=!s.kind,quizRequired=main||s.kind==='district',r=record(s),l=s.takeaway?[s.n,s.takeaway,'']:(medieval?[s.n,s.answer,'']:lessons[s.n])||[s.n,s.text|| (s.kind==='art'?'Beschreibe Tiere, Farben und Formen. Die Bedeutung der Bilder ist nicht sicher bekannt.':'Feuer spendete Wärme und Licht; Rauch war gefährlich.'),'Didaktische Rekonstruktion'];let tasks=s.extra?.[2]||[s.task||(s.kind==='art'?'Beschreibe die Höhlenbilder.':'Nenne zwei Vorteile und eine Gefahr des Feuers.')];if(s.kind==='animal'&&animalReading[s.n]?.imagined)tasks=[...tasks,animalReading[s.n].imagined];if(main)visited.add(s.n);let title=s.n;const romVisual=roman?romanMaterial(s):'';
+const contextText=s.context||readingContexts[s.n];
 const dossierContent=quellenAtelier(s);
-const sourceContent=medieval&&dossierContent
+const sourceContent=(medieval||roman||stone)&&s.kind!=='art'&&dossierContent
   ?'<details class="medieval-source-details"><summary>Originalquelle und Quellenauftrag für Interessierte</summary>'+dossierContent+'</details>'
   :dossierContent;
 const material=medieval?medievalMaterial(s):materialGraphic(s,l);
 const animalPortrait=s.image? `<figure class="learn-art"><img src="assets/tier-${s.image}.jpg" alt="Illustration von ${esc(s.n)}" style="display:block;width:100%;max-height:300px;object-fit:contain"><figcaption>Didaktische Tierillustration</figcaption></figure>`:'';
 const lessonMaterial=material?(stone?'':'<h3>Material zum Untersuchen</h3>')+material:'';
-show(`<h2>${esc(title)}</h2>${stone&&!cave&&s.n==='Neandertaler'?'<button onclick="enterCave(&quot;shelter&quot;)">Felsunterstand betreten</button>':''}<div class="learn-kicker">CHRONOS · LERNATELIER</div>${romVisual}${stone?stonePanelVisual(s):''}${animalPortrait}${animalReadingPanel(s)}${medieval?medievalReadingBlock(s):''}${sourceContent}${!roman&&!stone&&s.n==='Rathaus'?'<p class="source"><strong>Gebäude im Spiel</strong> Die Fassade ist dem neugotischen Rathaus am Weimarer Markt nachempfunden. Der Bau stammt aus dem Jahr 1841. <a href="https://stadt.weimar.de/de/datei/anzeigen/id/12537%2C48/februar_2023.pdf" target="_blank" rel="noopener">Foto der Stadt Weimar</a></p>':''}${(!quellenDossiers[s.n]&&!roman&&!medieval&&!stone)?lessonArt(s):''}${caveSites.includes(s)?'':workshopMaterial(s)}<p>${esc(s.text||l[1])}</p>${s.extra?`<h3>Historischer Hintergrund</h3><p>${s.extra[0]}</p><div class="source">${stone&&s.material?'<strong>So gehst du vor</strong><br>':''}${s.material??''}${s.extra[1]}</div>`:''}${lessonMaterial}${stone&&s.n==='Die ersten Werkzeuge'?toolFolderTask:''}<h3>Schreibaufträge</h3><p>Schreibe in eigenen Worten. Deine Eingaben werden im Spielstand gespeichert.</p><div id="writingTasks"></div>${main?`<h3>Wissensfrage</h3><p>${esc(s.q)}</p><div id="learnQuiz"></div>`:''}<p id="learnStatus"></p><button id="unlock">Musterlösung freischalten</button><div id="solution"></div><button onclick="saveFile()">Spielstand speichern</button><button onclick="closePanel()">Zurück zur Welt</button>`);if(stone) startStonePreview(P,s);
+show(`<h2>${esc(title)}</h2>${siteIntro(s)}${stone&&!cave&&s.n==='Neandertaler'?'<button onclick="enterCave(&quot;shelter&quot;)">Felsunterstand betreten</button>':''}<div class="learn-kicker">CHRONOS · LERNATELIER</div>${romVisual}${stone?stonePanelVisual(s):''}${animalPortrait}${animalReadingPanel(s)}${medieval?medievalReadingBlock(s):''}${sourceContent}${!roman&&!stone&&s.n==='Rathaus'?'<p class="source"><strong>Gebäude im Spiel</strong> Die Fassade ist dem neugotischen Rathaus am Weimarer Markt nachempfunden. Der Bau stammt aus dem Jahr 1841. <a href="https://stadt.weimar.de/de/datei/anzeigen/id/12537%2C48/februar_2023.pdf" target="_blank" rel="noopener">Foto der Stadt Weimar</a></p>':''}${(!quellenDossiers[s.n]&&!roman&&!medieval&&!stone&&!s.kind)?lessonArt(s):''}${caveSites.includes(s)?'':workshopMaterial(s)}<p>${esc(s.text||l[1])}</p>${contextText?`<p>${esc(contextText)}</p>`:""}${s.extra?.[0]?`<h3>Historischer Hintergrund</h3><p>${s.extra[0]}</p><div class="source">${stone&&s.material?'<strong>So gehst du vor</strong><br>':''}${s.material??''}${s.extra[1]}</div>`:''}${lessonMaterial}${stone&&s.n==='Die ersten Werkzeuge'?toolFolderTask:''}<h3>Schreibaufträge</h3><p>Schreibe in eigenen Worten. Vergleiche danach deine Antworten mit der Musterlösung. Schreibe deinen überprüften Text ins Heft. Erst mit „Ich habe verglichen und abgeschrieben“ schließt du die Station ab.</p><div id="writingTasks"></div>${quizRequired?`<h3>Wissensfrage</h3><p>${esc(s.q)}</p><div id="learnQuiz"></div>`:''}<p id="learnStatus"></p><button id="unlock">Musterlösung zum Vergleichen öffnen</button><div id="solution"></div><button onclick="saveFile()">Spielstand speichern</button><button onclick="closePanel()">Zurück zur Welt</button>`);if(stone) startStonePreview(P,s);
 const sourceAnswer = document.querySelector('#quellen-antwort');
 if (sourceAnswer) {
   const sourceRecord = record({n:s.n+':Quellenatelier'});
   sourceAnswer.value = sourceRecord.answers[0] || '';
   sourceAnswer.addEventListener('input', () => { sourceRecord.answers[0] = sourceAnswer.value; });
 }
-let status=document.querySelector('#learnStatus'),sol=document.querySelector('#solution');function ready(){return (!main||r.quiz)&&tasks.every((_,i)=>(r.answers[i]||'').trim().length>=8)}function update(){status.textContent=ready()?'Alle Pflichtfelder ausgefüllt. Vergleiche jetzt mit der Musterlösung.':'Noch offen: '+tasks.filter((_,i)=>(r.answers[i]||'').trim().length<8).length+' Schreibaufträge'+(main&&!r.quiz?' und Wissensfrage':'');document.querySelector('#unlock').setAttribute('aria-label',ready()?'Musterlösung freischalten':'Musterlösung – Aufgaben noch offen');}tasks.forEach((t,i)=>{let label=document.createElement('label');label.style.display='block';label.textContent=(i+1)+'. '+t;let a=document.createElement('textarea');a.style.cssText='display:block;width:100%;min-height:100px;font:inherit;padding:12px;margin:8px 0 20px;color:#222;background:#fff';a.maxLength=3000;a.value=r.answers[i]||'';a.oninput=()=>{r.answers[i]=a.value;update()};label.append(a);document.querySelector('#writingTasks').append(label)});if(main)s.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;if(r.quiz&&i===s.correct)b.className='good';b.onclick=()=>{b.className=i===s.correct?'good':'bad';if(i===s.correct)r.quiz=true;update()};document.querySelector('#learnQuiz').append(b)});function reveal(){sol.innerHTML=`<h3>Musterlösung · ${esc(l[0])}</h3><p>${esc(l[1])}</p>${stone&&!caveSites.includes(s)&&stoneWorkshop[s.n]?`<p><b>Forscherfrage:</b> ${esc(stoneWorkshop[s.n][2])}</p>`:""}<p>Vergleiche und verbessere deine Antworten. Zeichnungen gehören ins Heft.</p><button id="copyLearn">Abschreib-Ansicht</button><button id="finishLearn">Ich habe verglichen und ins Heft übertragen</button>`;document.querySelector('#copyLearn').onclick=()=>{let d=document.createElement('div');d.style.cssText='background:#fff;color:#222;padding:20px;font-size:26px;line-height:1.6;white-space:pre-wrap';d.textContent=new Date().toLocaleDateString('de-DE')+' – '+title+'\n\n'+r.answers.map((a,i)=>(i+1)+'. '+a).join('\n\n')+'\n\nMerksatz: '+l[1];sol.append(d);d.scrollIntoView({block:'start'})};document.querySelector('#finishLearn').onclick=()=>{if(!ready())return;if(!r.finished) queueCompletionEffect();r.finished=true;if(main)done.add(s.n);else explored.add(s.n);status.textContent=main?'Station abgeschlossen! Der Lichtstrahl leuchtet und am Portal in der Halle wächst eine neue Pflanze.':'Station abgeschlossen!';document.querySelector('#progress').textContent='Gelöst: '+done.size+' / '+count();};}document.querySelector('#unlock').onclick=()=>{if(!ready()){status.textContent='Beende zuerst alle Aufgaben! Fülle die Schreibfelder aus'+(main?' und beantworte die Wissensfrage richtig.':'.');status.setAttribute('role','alert');return;}reveal();};update();if(r.finished&&ready())reveal();}
+let status=document.querySelector('#learnStatus'),sol=document.querySelector('#solution');function ready(){return (!quizRequired||r.quiz)&&tasks.every((_,i)=>(r.answers[i]||'').trim().length>0)}function update(){status.textContent=ready()?'Alle Pflichtfelder ausgefüllt. Vergleiche jetzt mit der Musterlösung.':'Noch offen: '+tasks.filter((_,i)=>(r.answers[i]||'').trim().length===0).length+' Schreibaufträge'+(quizRequired&&!r.quiz?' und Wissensfrage':'');document.querySelector('#unlock').setAttribute('aria-label',ready()?'Musterlösung zum Vergleichen öffnen':'Musterlösung – Aufgaben noch offen');}tasks.forEach((t,i)=>{let label=document.createElement('label');label.style.display='block';label.textContent=(i+1)+'. '+t;let a=document.createElement('textarea');a.style.cssText='display:block;width:100%;min-height:100px;font:inherit;padding:12px;margin:8px 0 20px;color:#222;background:#fff';a.maxLength=3000;a.value=r.answers[i]||'';a.oninput=()=>{a.removeAttribute('aria-invalid');r.answers[i]=a.value;update();refreshCopy()};label.append(a);document.querySelector('#writingTasks').append(label)});if(quizRequired)s.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;if(r.quiz&&i===s.correct)b.className='good';b.onclick=()=>{b.className=i===s.correct?'good':'bad';if(i===s.correct)r.quiz=true;
+    update();
+    if(i!==s.correct&&!r.quiz)status.textContent='Versuche die Wissensfrage noch einmal. Lies dazu den Sachtext.';
+    };document.querySelector('#learnQuiz').append(b)});let copyPage,copyText,finish;
+function refreshCopy(){
+  if(!copyPage||copyPage.hidden)return;
+  copyText.textContent=new Date().toLocaleDateString('de-DE')+' – '+title+'\n\n'+tasks.map((task,i)=>'Aufgabe '+(i+1)+': '+task+'\nMeine Antwort: '+(r.answers[i]||'')).join('\n\n')+'\n\nMerksatz: '+l[1];
+  finish.disabled=r.finished||!ready();
+  finish.textContent=(r.finished?'✓ ':'')+'Ich habe verglichen und abgeschrieben';
+}
+function reveal(){
+  sol.innerHTML=`<section class="check-example"><h3>1. Überprüfe deinen Text</h3>
+    <p>Lies die Musterlösung. Was stimmt schon? Was fehlt? Ergänze oder verbessere deine Antworten oben in den Schreibfeldern.</p>
+    <h4>Musterlösung · ${esc(l[0])}</h4><p>${esc(l[1])}</p>${s.sample?'<ol>'+s.sample.map(answer=>'<li>'+esc(answer)+'</li>').join('')+'</ol>':''}${stone&&!caveSites.includes(s)&&stoneWorkshop[s.n]?`<p><b>Forscherfrage:</b> ${esc(stoneWorkshop[s.n][2])}</p>`:""}</section>
+    <button id="copyLearn">2. Meinen Text zum Abschreiben öffnen</button>
+    <section id="copyPage" class="copy-page" hidden><h3>Abschreibansicht · Dein Hefteintrag</h3>
+    <p>Schreibe jede Aufgabe mit deiner überprüften Antwort ins Heft. Übertrage zum Schluss den Merksatz. Zeichnungen gehören ebenfalls ins Heft.</p>
+    <div class="copy-text" id="copyText"></div>
+    <h3>3. Stationsabschluss bestätigen</h3>
+    <p id="finishNote" role="status">${r.finished?'Du hast diese Station bereits abgeschlossen.':'Alles im Heft? Erst wenn du unten bestätigst, zählt die Station als abgeschlossen.'}</p>
+    <button id="finishLearn">Ich habe verglichen und abgeschrieben</button></section>`;
+  copyPage=document.querySelector('#copyPage');copyText=document.querySelector('#copyText');
+  finish=document.querySelector('#finishLearn');
+  document.querySelector('#copyLearn').onclick=()=>{
+    copyPage.hidden=false;refreshCopy();copyPage.scrollIntoView({block:'start'});
+  };
+  finish.onclick=()=>{if(copyPage.hidden||r.finished||!ready())return;
+  r.finished=true;refreshCopy();
+  document.querySelector('#finishNote').textContent='Du hast diese Station abgeschlossen.';
+if(main)done.add(s.n);else explored.add(s.n);status.textContent=main&&fixedStationsComplete(era())&&!finaleRevealed.has(era())
+    ?'Alle festen Stationen sind geschafft! Gehe zurück ins Freie. In der Kartenmitte öffnet sich das Abschlussportal.'
+    :main?'Station abgeschlossen! Der Lichtstrahl leuchtet.':'Station abgeschlossen!';document.querySelector('#progress').textContent='Gelöst: '+done.size+' / '+count();};}document.querySelector('#unlock').onclick=()=>{if(!ready()){update();status.setAttribute('role','alert');
+    P.querySelectorAll('#writingTasks textarea').forEach(field=>field.setAttribute('aria-invalid',String(!field.value.trim())));
+    const missing=[...document.querySelectorAll('#writingTasks textarea')].find(field=>!field.value.trim());
+    const target=missing||document.querySelector('#learnQuiz')||status;
+    target.scrollIntoView({block:'center'});return;}
+    reveal();sol.scrollIntoView({block:'start'});};update();if(r.finished&&ready())reveal();}
 
 document.querySelector('#saveMenu').onclick=saveMenu;
 const weimarBlocks=makeWeimarBlocks(weimarSites);
 const townHall=weimarSites.find(site=>site.n==='Rathaus');
 function weimarPass(x,z){
+  if(roadBlocked(x,z))return false;
   if(Math.abs(x-townHall.x)<4.87&&Math.abs(z-townHall.z-.62)<2.57) return false;
-  return !weimarBlocks.some(block=>Math.abs(x-block.x)<block.hx+.22&&Math.abs(z-block.z)<block.hz+.22);
+  return weimarTrainPass(x,z)&&!weimarBlocks.some(block=>Math.abs(x-block.x)<block.hx+.22&&Math.abs(z-block.z)<block.hz+.22);
 }
 
 const priorJournal=document.querySelector('#journal').onclick;
@@ -780,7 +1010,17 @@ document.querySelector('#journal').onclick=()=>{
     <p><a href="${kcMittelalter}" target="_blank" rel="noopener">Kerncurriculum Geschichte Hauptschule · Leben im Mittelalter, S. 22</a></p>
     <button onclick="closePanel()">Weiter erkunden</button>`);
 };
-seedRomanPlants(romanSites);
+romanSites.push(colosseumLesson,thermaeLesson);
+const limesSite=romanSites.find(site=>site.n==='Limes');
+Object.assign(limesSite,{
+  x:48,z:-34.4,height:3.1,
+  text:'Der Limes markierte einen Teil der römischen Reichsgrenze. Wachtürme und Kastelle halfen bei der Kontrolle. An Übergängen konnten Römer und Menschen aus Gebieten jenseits der Grenze miteinander handeln.',
+  q:'Was geschah an kontrollierten Übergängen?',a:['Menschen und Waren konnten die Grenze passieren','Alle Händler wurden Soldaten','Es gab dort nur unbewachte Waldwege'],correct:0,
+  extra:['Die Grenze wurde auf unterschiedlichen Abschnitten mit Gräben, Wällen, Palisaden oder Mauern gesichert. Handel war trotz der Überwachung möglich.',
+    '<p>Beobachte am Modell Wachtürme, Übergang und Waren.</p>',
+    ['Erkläre eine Aufgabe der Wachtürme.','Nenne zwei Waren, die über eine Grenze gehandelt werden konnten. Erkläre, warum ein Übergang für den Handel wichtig war.']]
+});
+seedRomanPlants([...romanSites.filter(site=>site!==colosseumLesson),{...colosseum,n:'Kolosseum'}]);
 const selectMusic = createChronosMusic(document.querySelector('#musicToggle'));
 const intro = document.querySelector('#intro');
 const introTitle = document.querySelector('#introTitle');
@@ -802,7 +1042,7 @@ const introViews = {
   },
   weimar: {
     duration:8000, from:[-13,-15,-.68,.78,38], to:[11,22,.55,.64,26],
-    story:'Gehe durch Weimars Straßen und untersuche Rathaus, Bäckerei und weitere Lernorte. Finde heraus, warum die junge Republik unter Druck geriet und was die Menschen im Alltag davon merkten.'
+    story:'Finde die fünf Hauptstationen in Weimar. Gehe vom Zeitungskiosk über die mittlere Brücke nach Osten in die Goldenen Zwanziger. Der Pfeil auf der Minikarte zeigt deine Blickrichtung. An jeder Station warten Schreibaufträge und eine Wissensfrage.'
   }
 };
 let introActive = false;
@@ -817,13 +1057,17 @@ function beginIntro(key='hall'){
   introStart = introLastFrame = null;
   introActive = true;
   intro.hidden = false;
+  if(key==='hall'&&weimarClassMode){
+    introTitle.textContent='CHRONOS · Weimarer Republik';
+    introStory.textContent='Reise in die Jahre 1918 bis 1923. Wähle eine Figur und untersuche die fünf Hauptstationen. Östlich der mittleren Brücke warten vier weitere Lernorte zu 1924–1929.';
+  }
   if(key!=='hall'){
     introTitle.textContent = eraTitles[key];
     introStory.textContent = introViews[key].story;
     introContinue.textContent = 'Welt erkunden';
   }
   introContinue.onclick = finishIntro;
-  introContinue.focus();
+  introContinue.focus({preventScroll:true});
 }
 
 function advanceIntro(timestamp){
@@ -833,6 +1077,7 @@ function advanceIntro(timestamp){
   const progress = hallMotionReduced ? 1 : Math.min(1,elapsed/duration);
   const ease = progress*progress*(3-2*progress);
   [px,pz,yaw,cameraPitch,cameraDistance] = from.map((value,i)=>value+(to[i]-value)*ease);
+  if(currentIntro==='hall'&&!hallMotionReduced&&elapsed>duration) yaw+=(elapsed-duration)*.000052;
   sceneTime += introLastFrame === null ? 0 : Math.min(.05,(timestamp-introLastFrame)/1000);
   introLastFrame = timestamp;
   draw();
@@ -846,7 +1091,9 @@ function finishIntro(){
   resetCamera();
   last = 0;
   lastDraw = false;
+  selectMusic.resume();
   if(currentIntro==='hall')profile();
+  else startWorldFinale();
 }
 
 document.querySelector('#profile').onclick = profile;

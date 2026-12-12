@@ -1,12 +1,24 @@
-CHRONOS 4.8 – Steinzeit
+CHRONOS 5.0.1 – Weimar und die Goldenen Zwanziger
 
-GitHub-Test
-ZIP entpacken. Die HTML- und JavaScript-Dateien sowie den Ordner assets/
-mit derselben Ordnerstruktur in den Projektordner übernehmen.
-Nach Veröffentlichung den Projektlink in Safari öffnen, beispielsweise
-https://flummi78.github.io/Chronostest/?v=4.8
-In der Halle der Zeit das Portal „Steinzeit“ betreten.
+Neu in 5.0.1 sind die Porträts und überarbeiteten Spielfiguren von Neele und Farid.
+Das ZIP entpacken. HTML- und JS-Dateien ins Hauptverzeichnis, Bilder und Musik in assets/ hochladen.
+Der Unterrichtszugang weimar.html öffnet die Weimarer Republik einschließlich des neuen Viertels.
+Vom Zeitungskiosk führt die mittlere Brücke nach Osten. Die Karte zeigt Norden oben.
+Die fünf bisherigen Pflichtorte zählen für das Abschlussportal. Das Tagebuch führt vier zusätzliche
+Lernorte und drei Nebenaufträge sowie eine Meldung über den Hitlerputsch auf.
+Straßengespräche, Briefe und Alltagsszenen sind didaktisch erfunden. Die Karte ist ein Zeitmodell.
+Beide neuen Musikstücke sind eigene, synthetisch eingespielte Kompositionen.
+Gustav Stresemann, Bundesarchiv, Bild 146-1989-040-27, CC BY-SA 3.0 DE
+https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1989-040-27,_Gustav_Stresemann.jpg?uselang=de
+https://creativecommons.org/licenses/by-sa/3.0/de/deed.de
+Weitere Nachweise
+https://www.historisches-lexikon-bayerns.de/Lexikon/Feldherrnhalle
+https://www.dhm.de/lemo/biografie/adolf-hitler
+https://www.dhm.de/lemo/kapitel/weimarer-republik/aussenpolitik/dawesplan
+https://www.dhm.de/lemo/kapitel/weimarer-republik/alltagsleben
+https://www.dhm.de/lemo/kapitel/weimarer-republik/industrie-und-wirtschaft/weltwirtschaftskrise
 
+Hinweise früherer Versionen
 Unterricht
 Die Modellwelt orientiert sich am niedersächsischen Kerncurriculum Geschichte
 für die Hauptschule, Jahrgänge 5/6, „Leben im Mittelalter“, S. 22:
@@ -120,3 +132,64 @@ Geschichtsmappe erledigt. Ötzis Ausrüstung ist in einem großen Schaubild zu s
 Forscherfragen sind mündliche Denkaufgaben. Die Epochenmusik der Steinzeit ist
 leiser und weicher abgemischt. Abschlusslichter und das kurze Bodenfeuerwerk
 gelten für alle Welten. Bei reduzierter Bewegung bleiben sie statisch bzw. aus.
+
+4.9 – Erkundungsmarker und ausgebaute Welten
+Die Eingangshalle dreht nach der Kamerafahrt und hinter der Figurenwahl
+langsam weiter. Für sechs Reisende gibt es Porträts und Vorgeschichten.
+Aufgabenorte nutzen grüne Kristalle. Über Fundstücken, dem Zug und
+anderen reinen Info-Orten schweben kleine gelbe Lichtkugeln.
+Abgeschlossene Aufgabenorte haben einen dauerhaften Beacon. Nach
+Rückkehr in die Welt läuft die rund zehnsekündige Feier am Boden.
+Reduzierte Bewegung wird bei Kameradrehung und Partikeleffekten beachtet.
+In Weimar hält der Dampfzug am Bahnhof und fährt dann über die Karte.
+In Rom gibt es am Stadtrand einen Aquädukt mit Verteilerbecken, eine
+Therme und ein begehbares Modell des Kolosseums mit einer inszenierten
+Schau. Wagenrennen bleiben im Circus Maximus. Die Weide am mittelalterlichen
+Bauernhof hat ein offenes Tor und feste Zäune. Lerninhalte, Türen und
+Begegnungen werden über „Untersuchen“ geöffnet.
+
+GitHub Pages
+index.html und die JavaScript-Dateien liegen im Hauptordner. Die Bilder
+und Audiodateien gehören in assets/. Bei einer Installation von 4.8
+sind in assets nur die sechs portraet-*.jpg und abschluss.mp3 neu.
+
+4.9.1 – Portalbeschriftung, Bedienfelder und Beacons
+Goldgerahmte Schilder benennen die sichtbaren Portale der Zeithalle.
+Der Beacon ist jetzt ein transparenter, hellgelber Strahl. Die
+Bodeneffekte und der dazugehörige Ton wurden entfernt.
+Die Steuerung folgt dem sichtbaren Bildbereich und ordnet ihre Tasten
+bei geringer Höhe in zwei Spalten an. Bei eingeschalteter Musik wird
+das mitgelieferte Rom-Thema direkt beim Betreten ausgewählt.
+
+4.9.2 – Abschlussportal
+Sobald alle festen Lernstationen einer Epoche vollständig bearbeitet sind,
+neigen sich ihre Lichtstrahlen zur Kartenmitte. Dort öffnet sich ein Portal
+im Stil der Zeithalle. Nach einem Abschluss im Innenraum beginnt die Szene
+beim Hinausgehen. Die Szene lässt sich überspringen, und bei reduzierter
+Bewegung erscheint das Portal direkt. Tiere und andere Entdeckungen bleiben
+freiwillig. Erst die Rückkehr durch dieses Portal schaltet die Belohnung in
+der Halle frei. Prüfungspfad und Urkunde bleiben eigenständig. Portal und
+Belohnung werden im Spielstand gespeichert.
+
+4.9.3 – Musik, Touch-Bedienung und Marker
+Der Musikschalter startet nach einem Tipp auch dann, wenn der Browser
+Web Audio blockiert oder verzögert. Die Musikauswahl bleibt nach
+erneutem Öffnen gespeichert. Nach einem Doppeltipp bleibt die Ansicht in
+der normalen Größe. Aufgabenmarker sind größer und kontrastreicher,
+Entdeckungen haben hellere und früher sichtbare Lichtkugeln.
+
+4.9.4 – Weimarer Republik
+Die Minikarte ist 20 Prozent größer. Ein weißer Pfeil zeigt, in welche
+Richtung die Spielfigur schaut. Die Aufgabenkristalle in Weimar sitzen
+über den Dachspitzen beziehungsweise dem Rathausturm.
+Die Hallenmusik startet beim ersten Tipp. Abgewählte Musik bleibt aus.
+Die neue Farbgebung und Fassadendetails sind bereits im Paket enthalten.
+Der Zug fährt sanft an und ist in der Spitze 40 Prozent langsamer.
+Die fünf Hauptstationen und die freiwilligen Fundaufträge sind geprüft
+und überarbeitet. Bei mehreren Geräten hat jeder Browser sein eigenes Spiel.
+
+4.9.5 – Unterrichtszugang Weimar
+weimar.html öffnet die Weimar-Unterrichtsrunde. Nach der Figurenwahl
+beginnt die Reise direkt in Weimar. Die Halle bleibt erreichbar und alle
+übrigen Portale sind dort gesperrt. index.html ohne Weltparameter
+öffnet die reguläre Fassung.

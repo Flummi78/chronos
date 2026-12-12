@@ -25,9 +25,9 @@ const quellenDossiers = {
     quote: 'Das Deutsche Reich ist eine Republik. Die Staatsgewalt geht vom Volke aus.',
     textUrl: verfassung + '#Artikel_1',
     context: 'Der Verfassungstext legt fest, woher die politische Macht kommen soll. Ob demokratische Regeln im Alltag eingehalten wurden, lässt sich an weiteren Quellen untersuchen.',
-    task: 'Unterstreiche im Heft den Satz zur Staatsgewalt. Erkläre mit ihm den Unterschied zwischen Kaiserreich und Republik.',
+    task: 'Welche Staatsform nennt Artikel 1? Schreibe ein Wort aus der Quelle ab, das deine Antwort belegt.',
     help: 'Staatsgewalt meint die Befugnis, verbindliche Entscheidungen für den Staat zu treffen.',
-    solution: 'Die Verfassung nennt das Volk als Ursprung der Staatsgewalt. Das Amt des Kaisers war erblich.'
+    solution: 'Die Staatsform ist die Republik. Das Wort „Republik“ steht im ersten Satz.'
   },
   Litfaßsäule: {
     type: 'Schriftquelle · Reichsgesetzblatt, 1919',
@@ -44,8 +44,8 @@ const quellenDossiers = {
     quote: 'nicht mehr als einhunderttausend Mann, einschließlich der Offiziere und der Depots',
     textUrl: 'https://www.deutscher-reichsanzeiger.de/friedensvertrag-von-versailles-vom-28-juni-1919/',
     context: 'Der Ausschnitt legt die Höchststärke des deutschen Heeres fest. Die zuerst genannte Frist im Artikel ist der 31. März 1920.',
-    task: 'Schreibe die Obergrenze als Zahl. Erkläre, wie diese Vertragsbedingung Deutschlands militärische Möglichkeiten einschränkte.',
-    solution: 'Das Heer sollte höchstens 100.000 Mann umfassen. So wurde die Zahl der Soldaten und Offiziere begrenzt.'
+    task: 'Schreibe die Obergrenze als Zahl. Welche Personengruppe nennt der Ausschnitt ausdrücklich?',
+    solution: 'Die Obergrenze lag bei 100.000 Mann. Offiziere sind im Ausschnitt ausdrücklich genannt.'
   },
   Versammlungshaus: {
     type: 'Schriftquelle · Reichsgesetzblatt, 1919',
@@ -61,8 +61,8 @@ const quellenDossiers = {
     title: 'Eine Milliarde Mark auf einem Geldschein',
     image: geldschein,
     context: 'Der aufgedruckte Wert zeigt, welche hohen Nennbeträge die Reichsbank 1923 ausgab. Für Aussagen über Kaufkraft braucht man zusätzlich Preise und Löhne.',
-    task: 'Lies Datum und Nennwert vom Geldschein ab. Welche weitere Quelle würdest du brauchen, um herauszufinden, wie viel Brot man dafür kaufen konnte?',
-    solution: 'Der Schein ist auf den 5. September 1923 datiert und lautet auf eine Milliarde Mark. Ein Preiszettel oder eine Rechnung vom selben Ort und Zeitraum könnte den Brotpreis zeigen.'
+    task: 'Lies das Datum vom Geldschein ab. Erkläre, was die große Zahl auf dem Schein verrät.',
+    solution: 'Der Schein ist auf den 5. September 1923 datiert. Seine Zahl nennt den Wert in Mark. Was man dafür kaufen konnte, bleibt offen.'
   },
   'Forum Romanum': {
     type: 'Archäologischer Befund · Heutiges Foto',
@@ -85,7 +85,6 @@ const quellenDossiers = {
     title: 'Livius erzählt die Gründungssage',
     quote: '[Remus sei] über die neuen Mauern gesprungen.',
     textLabel: 'Lateinischer Originaltext zum Nachweis',
-    textUrl: 'https://www.thelatinlibrary.com/livy/liv.1.shtml',
     context: 'Der Ausschnitt ist hier auf Deutsch wiedergegeben. Livius gibt eine Erzählung wieder, die lange vor seiner Lebenszeit spielt.',
     task: 'Gib die Handlung in einem Satz wieder. Welche Art von Befund könnte frühe Besiedlung des Palatins belegen?',
     solution: 'Remus soll über die neuen Mauern gesprungen sein. Datierbare Hüttenreste, Pfostenlöcher oder Keramik können frühe Besiedlung belegen.'
@@ -285,8 +284,8 @@ function animalReadingPanel(site){
 quellenDossiers['Circus Maximus']={
   type:'Sachtext nach der Stadt Rom und Digital Augustan Rome',
   title:'Start, Gerade und Kurve',
-  textUrl:'https://www.digitalaugustanrome.org/records/circus-maximus/',
-  textLabel:'Digital Augustan Rome · Forschungsbeitrag auf Englisch',
+  textUrl:'https://www.turismoroma.it/de/node/1047',
+  textLabel:'Stadt Rom · Circus Maximus',
   context:'Der Circus Maximus lag im Tal zwischen Palatin und Aventin. In der späten Republik ließ Cäsar ihn ausbauen. Startboxen, Zuschauerplätze und die lange Rennbahn hatten jeweils eine eigene Aufgabe. Am Ende der Mittelwand standen Wendemarken.',
   task:'Ordne Startbox, Wendemarke und Zuschauerplatz drei Aufgaben zu.',
   solution:'An den Startboxen begann das Rennen. An den Wendemarken bogen die Wagen ab. Auf den Plätzen verfolgte das Publikum das Rennen.'
@@ -309,9 +308,28 @@ function quellenAtelier(site) {
     ${dossier.quote ? `<blockquote>${esc(dossier.quote)}</blockquote>` : ''}
     <p>${esc(dossier.context)}</p>
     ${dossier.textUrl ? `<details><summary>Quelle zum Weiterlesen</summary><p><a href="${dossier.textUrl}" target="_blank" rel="noopener">${dossier.textLabel || 'Text im Originalkontext öffnen'}</a></p></details>` : ''}
-    ${site.kind==='art'?'':`<label for="quellen-antwort"><strong>Quellenauftrag zur Vertiefung</strong><br>${esc(dossier.task)}</label>
+    ${site.kind==='art'?'':`<label for="quellen-antwort"><strong>Freiwilliger Quellenauftrag</strong><br>${esc(dossier.task)}</label>
     ${dossier.help ? `<p><strong>Worthilfe</strong> ${esc(dossier.help)}</p>` : ''}
     <textarea id="quellen-antwort" maxlength="3000" rows="3" placeholder="Deine Antwort in Stichpunkten oder ganzen Sätzen"></textarea>
     <details><summary>Lösungshinweis aufklappen</summary><p>${esc(dossier.solution)}</p></details>`}
   </section>`;
 }
+
+quellenDossiers.Therme={
+  type:'Badekultur · Römerthermen Zülpich',
+  title:'Eine römische Heizung im Boden',
+  textUrl:'https://www.viabelgica.nl/de/plek/romerthermen-zulpich-museum-der-badekultur/',
+  textLabel:'Römerthermen Zülpich auf Deutsch',
+  context:'In Zülpich sind Teile einer römischen Fußboden- und Wandheizung erhalten.',
+  task:'Erkläre die Aufgabe des Hohlraums unter dem Fußboden.',
+  solution:'Durch den Hohlraum konnte warme Luft strömen.'
+};
+quellenDossiers.Kolosseum={
+  type:'Amphitheater · Arena und Untergeschoss',
+  title:'Ein Blick unter die Arena',
+  textUrl:'https://www.il-colosseo.it/de/arena-sotterranei.php?id=19',
+  textLabel:'Untergeschoss des Kolosseums auf Deutsch',
+  context:'Unter der Oberfläche lagen Gänge und Aufzüge. Die Zuschauer sahen das Geschehen von den Rängen.',
+  task:'Erkläre, wozu ein Aufzug unter der Arena diente.',
+  solution:'Ein Aufzug konnte Ausrüstung, Kulissen oder Tiere aus dem Untergeschoss in die Arena bringen.'
+};

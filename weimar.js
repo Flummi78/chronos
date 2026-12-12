@@ -1,11 +1,108 @@
 'use strict';
 
+const townHallSpire={height:10.05,forward:1.61,buildingOffsetZ:.62};
+const townHallMarker=[0,townHallSpire.buildingOffsetZ-townHallSpire.forward,townHallSpire.height+1.22];
+const houseMarker=[1.8,.5,7.44];
+
+const weimarSites = [
+  {
+    n:'Rathaus', marker:townHallMarker, color:'#d5b48a', year:'November 1918 bis August 1919',
+    text:'Am 9. November 1918 wurde das Ende der Kaiserherrschaft bekannt gegeben. Philipp Scheidemann rief die Republik aus. Am 19. Januar 1919 wurde die Nationalversammlung gewählt. Frauen durften bei dieser reichsweiten Wahl erstmals wählen und gewählt werden.',
+    material:'<strong>Merkwörter</strong> Eine Verfassung enthält die Grundregeln eines Staates. Die Nationalversammlung arbeitete die neue Verfassung aus.',
+    q:'Welche Aussage passt zur neuen Republik?',
+    a:['Die Staatsgewalt geht vom Volk aus.','Das Amt des Staatsoberhaupts wird in der Kaiserfamilie vererbt.','Bei der Wahl im Januar 1919 durften ausschließlich Männer abstimmen.'], correct:0,
+    extra:['Im Kaiserreich wurde das Amt des Kaisers vererbt. Auch damals gab es schon einen gewählten Reichstag, den Frauen aber nicht mitwählen durften. In der Republik wurden der Reichstag und der Reichspräsident gewählt. Die Verfassung galt ab August 1919.',
+      '',[
+        'Vergleiche Kaiserreich und Republik. Wie kam der Kaiser an sein Amt und wie der Reichspräsident?',
+        'Erkläre in ein bis zwei Sätzen, warum das Frauenwahlrecht mehr Menschen Mitsprache gab.',
+        'Schau in Artikel 1 im Quellenfenster. Erkläre in eigenen Worten, was „Die Staatsgewalt geht vom Volke aus“ bedeutet. Gib Wahlen als Beispiel an.'
+      ]],
+    sample:['Der Kaiser erbte sein Amt. Der Reichspräsident wurde gewählt.','Frauen konnten nun mit ihrer Stimme mitentscheiden und selbst gewählt werden.','Das Volk entscheidet beispielsweise bei Wahlen, wer es politisch vertritt.']
+  },
+  {
+    n:'Bahnhof', marker:houseMarker, color:'#bfae93', year:'November 1918 bis Juni 1919',
+    text:'Am 11. November 1918 trat der Waffenstillstand in Kraft. Soldaten kehrten zurück. Viele waren verletzt oder mussten eine neue Arbeitsstelle finden. Manche Familien hatten zu wenig zu essen oder trauerten um Angehörige.',
+    material:'<strong>Merkwörter</strong> Ein Waffenstillstand beendet die Kämpfe. Ein Friedensvertrag legt die Bedingungen für den Frieden fest.',
+    q:'Was beendete im November 1918 die Kämpfe?',
+    a:['Die Unterzeichnung des Versailler Vertrags','Der Waffenstillstand','Die Wahl zur Nationalversammlung'], correct:1,
+    extra:['Die deutsche Militärführung drängte 1918 auf einen Waffenstillstand. Sie sah, dass der Krieg militärisch nicht mehr zu gewinnen war. Später behaupteten Gegner der Republik fälschlich, die Bevölkerung in der Heimat habe das Heer verraten. Diese falsche Behauptung heißt Dolchstoßlegende.',
+      '',[
+        'Nenne zwei konkrete Schwierigkeiten, die Heimkehrer oder ihre Familien hatten.',
+        'Erkläre den Unterschied zwischen dem Waffenstillstand von 1918 und dem Friedensvertrag von 1919.',
+        'Was behauptete die Dolchstoßlegende? Erkläre mithilfe des Hintergrundtexts, warum die Behauptung falsch war.'
+      ]],
+    sample:['Zum Beispiel Verletzungen, Hunger, Verlust von Angehörigen oder die Suche nach Arbeit.','Der Waffenstillstand stoppte die Kämpfe. Der Vertrag regelte später die Friedensbedingungen.','Die Legende beschuldigte Menschen in der Heimat. Die deutsche Militärführung selbst hatte wegen der militärischen Lage auf den Waffenstillstand gedrängt.']
+  },
+  {
+    n:'Zeitungskiosk', marker:houseMarker, color:'#8fa388', year:'28. Juni 1919',
+    text:'Die Siegermächte legten die Friedensbedingungen weitgehend fest. Deutschland unterzeichnete den Versailler Vertrag am 28. Juni 1919. Viele Menschen waren über die Bedingungen empört. Gegner der Republik gaben der neuen Regierung die Schuld, um Stimmung gegen sie zu machen.',
+    material:'<strong>Merkwort</strong> Reparationen sind Entschädigungen für Kriegsschäden, zum Beispiel Geldzahlungen oder Warenlieferungen.',
+    q:'Welche Bedingung stand im Versailler Vertrag?',
+    a:['Deutschland durfte sein Heer beliebig vergrößern.','Deutschland erhielt neue Kolonien.','Das deutsche Heer durfte höchstens 100.000 Mann umfassen.'], correct:2,
+    extra:['Deutschland musste unter anderem Elsass-Lothringen abgeben, verlor seine Kolonien und musste Reparationen leisten. Frankreich hatte schwere Kriegsschäden erlitten und wollte sich vor einem neuen Angriff schützen.',
+      '',[
+        'Nenne drei Bedingungen aus dem Vertrag. Nutze den Hintergrundtext und Artikel 160 im Quellenfenster.',
+        'Erkläre, warum ein kleineres deutsches Heer aus französischer Sicht mehr Sicherheit bringen sollte.',
+        'Erkläre, wie Gegner der Republik die Wut über den Vertrag nutzten. Verwende den Satzanfang „Sie gaben … die Schuld, um …“.'
+      ]],
+    sample:['Deutschland gab Gebiete ab, verlor seine Kolonien, musste Reparationen leisten und das Heer begrenzen. Drei davon genügen.','Ein kleineres Heer erschwerte aus französischer Sicht einen neuen deutschen Angriff.','Sie gaben der neuen Regierung die Schuld, um das Vertrauen in die Republik zu schwächen.']
+  },
+  {
+    n:'Versammlungshaus', marker:houseMarker, color:'#bc896f', year:'1920 bis 1923',
+    text:'Im März 1920 versuchten Kapp und Lüttwitz, die gewählte Regierung zu stürzen. Viele Arbeiterinnen, Arbeiter und Angestellte legten die Arbeit nieder. Der Streik trug dazu bei, dass der Umsturzversuch nach wenigen Tagen scheiterte.',
+    material:'<strong>Merkwörter</strong> Ein Putsch ist der Versuch, die Regierung gewaltsam zu stürzen. Ein Generalstreik ist ein gemeinsamer Streik vieler Berufsgruppen.',
+    q:'Welche Handlung ist ein Beispiel für einen Putschversuch?',
+    a:['Eine Partei wirbt vor einer Wahl um Stimmen.','Eine Gruppe versucht mit Gewalt, die Regierung zu stürzen.','Beschäftigte stimmen über einen Streik ab.'], correct:1,
+    extra:['Bei einem Generalstreik können unter anderem Verkehr und Versorgung ausfallen. Dadurch wurde es für die Putschisten schwerer, das Land zu regieren. Weitere Krisen und Gewalttaten folgten, wie die Zeitleiste zeigt.',
+      '',[
+        'Wähle zwei verschiedene Ereignisse aus der Zeitleiste. Nenne jeweils Jahr, Ereignis und was geschah.',
+        'Erkläre, wie der Generalstreik die Putschisten schwächte. Nutze Verkehr oder Versorgung als Beispiel.',
+        'Vergleiche eine Wahl und einen Putsch. Wer bestimmt jeweils, wer regiert?'
+      ]],
+    sample:['Zum Beispiel 1920 der gescheiterte Kapp-Lüttwitz-Putsch und 1922 der Mord an Außenminister Walther Rathenau.','Wenn Züge stehen und die Versorgung stockt, können die Putschisten ihre Entscheidungen schwerer durchsetzen.','Bei einer Wahl entscheiden die Wahlberechtigten. Bei einem Putsch versucht eine Gruppe, die Macht mit Gewalt an sich zu reißen.']
+  },
+  {
+    n:'Bäckerei', marker:houseMarker, color:'#d1a96f', year:'1923',
+    text:'1923 stiegen die Preise in Deutschland sehr schnell. Für denselben Lohn konnte man immer weniger kaufen. Im November wurde die Rentenmark eingeführt und die Währung stabilisierte sich.',
+    material:'<strong>Merkwort</strong> Kaufkraft bedeutet, wie viel man für einen bestimmten Geldbetrag kaufen kann.',
+    q:'Woran erkennt man sinkende Kaufkraft?',
+    a:['Für denselben Lohn kann man weniger kaufen.','Die Preise bleiben gleich und der Lohn steigt.','Für denselben Lohn kann man mehr kaufen.'], correct:0,
+    extra:['Der Staat hatte hohe Schulden. Die Ruhrbesetzung und die Unterstützung der Menschen, die dort aus Protest die Arbeit niederlegten, verschärften 1923 die Finanzkrise. Preise stiegen rasant. Besonders hart traf das Menschen, die Geld gespart hatten.',
+      '',[
+        'Du hast morgens und abends je 4 Millionen Mark. Berechne mit der Tabelle, wie viele Brote du zu beiden Zeiten kaufen kannst. Schreibe beide Rechnungen auf.',
+        'Erkläre am Brotbeispiel, was sinkende Kaufkraft für eine Familie mit gleichbleibendem Lohn bedeutet.',
+        'Lies den Wert auf dem abgebildeten Geldschein ab. Welche Information brauchst du zusätzlich, um zu wissen, wie viele Brote man dafür kaufen konnte?'
+      ]],
+    sample:['Morgens 4 Mio. ÷ 1 Mio. = 4 Brote. Abends 4 Mio. ÷ 2 Mio. = 2 Brote.','Für den gleichen Lohn bekommt die Familie weniger Brot, weil der Brotpreis steigt.','Auf dem Schein steht eine Milliarde Mark. Man braucht zusätzlich den damaligen Brotpreis am selben Ort.']
+  }
+];
+
 const weimarRoadXs = [-48,-14,0,48];
 const weimarRoadZs = [-35,12,42];
 const weimarView = 131;
 const weimarGround = [];
+// Open meadow plots between the street grid and the railway.
+const meadowPlots=[
+  [-32,-12,10,12,.92],[-31,-53,13,9,-.67],[14,-52,10,10,.78],
+  [58,-13,7,12,-.54],[-34,28,8,7,.60]
+];
+function meadowHeight(x,z){
+  let h=0;
+  for(const [cx,cz,rx,rz,rise] of meadowPlots){
+    const t=Math.max(0,1-((x-cx)/rx)**2-((z-cz)/rz)**2);
+    h+=rise*t*t;
+  }
+  return h;
+}
+// Match the two ground triangles so feet and shadows follow the surface.
+function weimarElevation(x,z){
+  const a=Math.floor(x/4)*4,b=Math.floor(z/4)*4,u=(x-a)/4,v=(z-b)/4;
+  const h0=meadowHeight(a,b),h2=meadowHeight(a+4,b+4);
+  return u>=v?(1-u)*h0+(u-v)*meadowHeight(a+4,b)+v*h2:
+    (1-v)*h0+(v-u)*meadowHeight(a,b+4)+u*h2;
+}
 function groundTile(x,z,size,road,water) {
-  const color=water?'#547c8b':road?'#9d8d79':'#748953';
+  const color=water?'#4c8695':road?'#ac967d':'#7c9857';
   weimarGround.push({
     x:x+size/2,z:z+size/2,material:water?8:road?1:5,
     vertices:[[x,0,z],[x+size,0,z],[x+size,0,z+size],[x,0,z+size]],
@@ -24,19 +121,65 @@ for(let x=-184;x<184;x+=8) for(let z=-184;z<184;z+=8) {
 function worldTint(color,light) {
   return '#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(color.slice(i,i+2),16)*light)).toString(16).padStart(2,'0')).join('');
 }
+for(const tile of weimarGround){
+  const channel=tile.x>=28&&tile.x<36&&Math.abs(tile.z)<72;
+  tile.channel=channel;
+  const corners=tile.vertices.map(([x,y,z])=>[x,channel?-.42:meadowHeight(x,z),z]);
+  if(channel||corners.some(point=>point[1]!==0))
+    tile.relief=[[corners[0],corners[1],corners[2]],[corners[0],corners[2],corners[3]]];
+}
+// Beyond the city the coarse ground grid leaves a strip for the winding river.
+function distantRiverCenter(z){
+  const progress=(Math.abs(z)-72)/19;
+  return 32+Math.sign(z)*2.8*(1-Math.cos(progress));
+}
+const distantRiverStrips=[];
+function riverCrossSection(z){
+  const center=distantRiverCenter(z);
+  const shore=side=>center+side*4;
+  const toe=side=>shore(side)-side*(.48+.17*Math.sin(z*.51+side));
+  return [[16,0,z],[shore(-1),0,z],[toe(-1),-.43,z],[toe(-1),-.42,z],
+    [toe(1),-.42,z],[toe(1),-.43,z],[shore(1),0,z],[48,0,z]];
+}
+for(const side of [-1,1]){
+  for(let distance=72;distance<208;distance+=8){
+    const a=riverCrossSection(side*distance),b=riverCrossSection(side*(distance+8));
+    for(const [left,right,material,color,ground] of [
+      [0,1,5,'#7c9857',2],[1,2,5,'#867c59',1],[3,4,8,'#498592',2],
+      [5,6,5,'#867c59',1],[6,7,5,'#7c9857',2]
+    ]){
+      const vertices=[a[left],a[right],b[right],b[left]];
+      if(side<0)vertices.reverse();
+      distantRiverStrips.push({vertices,z:side*(distance+4),x:(a[left][0]+b[right][0])/2,material,color,ground});
+    }
+  }
+}
 function weimarGroundPlane() {
   const viewSquared=weimarView*weimarView;
   for(const tile of weimarGround) {
     if(roman&&tile.z>=72) continue;
+    if(!roman&&Math.abs(tile.z)>72&&tile.x>16&&tile.x<48)continue;
     if((tile.x-px)**2+(tile.z-pz)**2>viewSquared) continue;
     surfaceMaterial=roman&&tile.material===8?5:tile.material;
+    if(!roman&&tile.relief){
+      if(tile.channel)surfaceMaterial=8;
+      for(const tri of tile.relief)poly(tri,tile.channel?'#498592':tile.color,2);
+      continue;
+    }
     poly(tile.vertices,roman&&tile.material===8?"#879165":tile.color);
+  }
+  if(!roman){
+    for(const strip of distantRiverStrips){
+      if((strip.x-px)**2+(strip.z-pz)**2>(weimarView+8)**2)continue;
+      surfaceMaterial=strip.material;
+      poly(strip.vertices,strip.color,strip.ground);
+    }
   }
   surfaceMaterial=0;
 }
 
-const blockColors=['#bba389','#c5b398','#aa8978','#ac9b7e','#b9ac9c'];
-const roofColors=['#654d48','#6f5551','#53565a','#7f5044'];
+const blockColors=['#c2a27d','#d5ba95','#ba8972','#a3a384','#c3af98','#b5a476'];
+const roofColors=['#795447','#8a584d','#565e65','#995a45'];
 function makeWeimarBlocks(stations) {
   const blocks=[];
   let index=0;
@@ -47,7 +190,7 @@ function makeWeimarBlocks(stations) {
     if(weimarRoadXs.some(road=>Math.abs(x-road)<hx+4.3)||
        weimarRoadZs.some(road=>Math.abs(z-road)<hz+4.3)||
        Math.abs(x-32)<hx+6||
-       (Math.abs(x+55.8)<hx+2 && Math.abs(z-48)<hz+12)||
+       Math.abs(z-railZ)<hz+3.1||
        stations.some(site=>Math.abs(site.x-x)<hx+(site.n==='Rathaus'?7:4.7)&&Math.abs(site.z-z)<hz+4.7)||
        blocks.some(other=>Math.abs(other.x-x)<other.hx+hx+.28&&Math.abs(other.z-z)<other.hz+hz+.28)) return;
     blocks.push({x,z,faceX,faceZ,w,d,hx,hz,h:4.1+(seed%4)*.8,
@@ -93,13 +236,19 @@ function weimarBuilding(block) {
   if(distance<64) {
     B(0,h-.19,0,w+.12,.18,d+.12,'#c4b197');
     B(w*.25,h+.6,-.6,.33,1.15,.42,'#81675a');
-    B(0,.1,front,.85,1.88,.085,'#655748');
+    B(0,.09,front,.99,1.96,.14,'#c7af91');
+    B(0,.13,front+.075,.79,1.82,.11,seed%2?'#475752':'#694d3d');
     const floors=h>5.3?3:2;
     for(let row=0;row<floors;row++) for(const k of [-1,0,1]) {
       if(k===0&&row===0) continue;
       const wy=.92+row*1.68, wx=k*w*.29;
       B(wx,wy,front,.84,.83,.08,'#49555a');
       if(distance<32){
+        const trim=seed%2?'#ead4ad':'#d7c3a5';
+        B(wx,wy+.77,front+.055,1.02,.08,.08,trim);
+        B(wx,wy+.42,front+.062,.84,.04,.05,trim);
+        if((seed+row)%3===0)for(const edge of [-1,1])
+          B(wx+edge*.60,wy+.04,front+.02,.25,.72,.07,seed%2?'#577365':'#627983');
         B(wx,wy-.1,front+.10,1.02,.1,.20,'#d7c4a6');
         B(wx,wy,front+.05,.06,.83,.04,'#bba98e');
       }
@@ -108,7 +257,7 @@ function weimarBuilding(block) {
 }
 
 function weimarTownHall(site) {
-  const point=localFrame(site.x,site.z+.62,0,-1);
+  const point=localFrame(site.x,site.z+townHallSpire.buildingOffsetZ,0,-1);
   const B=(...args)=>localBox(point,...args);
   surfaceMaterial=5;
   B(0,0,0,9.3,4.7,4.5,'#c8af88');
@@ -138,13 +287,17 @@ function weimarTownHall(site) {
   B(0,8.36,1.65,2.34,.14,1.62,'#ac9475');
   for(const x of [-.88,.88]) for(const v of [1.01,2.28]) B(x,8.41,v,.24,.45,.22,'#bea47c');
   B(0,8.40,1.61,1.03,1.05,.95,'#b6a183');
-  const peak=point(0,10.05,1.61);
+  const peak=point(0,townHallSpire.height,townHallSpire.forward);
   const roof=[[-.62,9.39,1.04],[.62,9.39,1.04],[.62,9.39,2.19],[-.62,9.39,2.19]];
   roof.forEach((v,i)=>poly([point(...v),point(...roof[(i+1)%4]),peak],i%2?'#4c5151':'#626666'));
   const clock=(radius,i,depth)=>point(Math.cos(i*Math.PI/12)*radius,6.45+Math.sin(i*Math.PI/12)*radius,depth);
   for(let i=0;i<24;i++) {
     poly([point(0,6.45,2.333),clock(.62,i,2.333),clock(.62,i+1,2.333)],'#856749');
     poly([point(0,6.45,2.345),clock(.55,i,2.345),clock(.55,i+1,2.345)],'#eee0bf');
+  }
+  for(let i=0;i<12;i++){
+    const angle=i*Math.PI/6, x=Math.cos(angle)*.45,y=6.45+Math.sin(angle)*.45;
+    B(x,y,2.37,.042,.042,.022,'#5e4d3a');
   }
   B(0,6.45,2.36,.055,.35,.025,'#363637');
   poly([point(-.025,6.47,2.369),point(.025,6.42,2.369),point(.31,6.29,2.369)],'#363637');
@@ -169,7 +322,42 @@ function wagonPosition(distance) {
     if(remaining>segment.length){remaining-=segment.length;continue;}
     if(segment.dx!==undefined) return {x:segment.x+remaining*segment.dx,z:segment.z+remaining*segment.dz,fx:segment.dx,fz:segment.dz};
     const a=segment.start+remaining/turnRadius;
-    return {x:segment.x+turnRadius*Math.cos(a),z:segment.z+turnRadius*Math.sin(a),fx:-Math.sin(a),fz:Math.cos(a)};
+    return {x:segment.x+turnRadius*Math.cos(a),z:segment.z+turnRadius*Math.sin(a),fx:-Math.sin(a),fz:Math.cos(a),turning:true};
+  }
+}
+// Follow the same rounded street corners as the carriages, in two walking lanes.
+const weimarWalkers=[
+  {distance:10,lane:1.75,direction:1,pace:1.22,cloth:'#68594b',pauseAt:32},
+  {distance:68,lane:2.70,direction:-1,pace:1.08,cloth:'#53645c',pauseAt:46}
+].map(w=>({...w,speed:0,walked:0,wait:0}));
+
+function walkingPose(w){
+  const p=wagonPosition(w.distance);
+  return {x:p.x+p.fz*w.lane,z:p.z-p.fx*w.lane,fx:p.fx*w.direction,fz:p.fz*w.direction};
+}
+function updateWeimarWalkers(dt){
+  for(const w of weimarWalkers){
+    const pose=walkingPose(w);
+    const dx=px-pose.x,dz=pz-pose.z;
+    const ahead=dx*pose.fx+dz*pose.fz;
+    const blocked=(ahead>0&&ahead<1.6&&Math.abs(dx*pose.fz-dz*pose.fx)<.88)||
+      (conversation?.speaker.walker===w&&conversation.until>sceneTime);
+    const remaining=w.pauseAt-w.walked;
+    const target=blocked||w.wait>0?0:Math.min(w.pace,Math.sqrt(2*1.6*Math.max(0,remaining)));
+    w.speed+=Math.max(-1.6*dt,Math.min(1.05*dt,target-w.speed));
+    const step=Math.min(remaining,w.speed*dt);
+    const segment=wagonPosition(w.distance+w.direction*.0001);
+    const next=w.distance+w.direction*step*(segment.turning?turnRadius/(turnRadius+w.lane):1);
+    const future=walkingPose({...w,distance:next});
+    if(Math.hypot(future.x-px,future.z-pz)<.83){w.speed=0;continue;}
+    w.distance=next;
+    w.walked+=step;
+    if(w.wait>0){
+      w.wait-=dt;
+      if(w.wait<=0)w.pauseAt+=37+w.pace*5;
+    }else if(w.pauseAt-w.walked<.002){
+      w.speed=0;w.wait=w.direction>0?2.8:1.9;
+    }
   }
 }
 function wagonWheel(point,x,z,travel,frontTurn) {
@@ -248,7 +436,9 @@ function updateWagon(dt){
     const gap=((before[1-i]-before[i])%wagonLap+wagonLap)%wagonLap;
     const target=1.65*Math.max(0,Math.min(1,(clearance-1.10)/1.20,(gap-8)/4));
     wagon.speed+=Math.max(-dt*3.4,Math.min(dt*1.35,target-wagon.speed));
-    wagon.distance+=wagon.speed*dt;
+    const next=wagon.distance+wagon.speed*dt;
+    if(cartTouches(next,px,pz))wagon.speed=0;
+    else wagon.distance=next;
   });
 }
 function drawWagon(){
@@ -304,8 +494,8 @@ for(const side of [-1,1]){
   for(const band of [80,102,124]) for(let i=0;i<18;i++){
     const u=-105+i*12.3+(band%3)*1.20;
     const z=side*band;
-    if(!weimarRoadXs.some(road=>Math.abs(u-road)<6)&&Math.abs(u-32)>8) distantWeimarBlocks.push({x:u,z,id:i+band});
-    if(!weimarRoadZs.some(road=>Math.abs(u-road)<6)&&Math.abs(u)<84) distantWeimarBlocks.push({x:side*(band+3),z:u,id:i+band+2});
+    if(!weimarRoadXs.some(road=>Math.abs(u-road)<6)&&Math.abs(u-distantRiverCenter(z))>9) distantWeimarBlocks.push({x:u,z,id:i+band});
+    if(!(side===1&&u>-22&&u<52)&&!weimarRoadZs.some(road=>Math.abs(u-road)<6)&&Math.abs(u)<84) distantWeimarBlocks.push({x:side*(band+3),z:u,id:i+band+2});
   }
 }
 function drawWeimarHorizon(){
@@ -329,4 +519,54 @@ function drawWeimarHorizon(){
     gable(-1);gable(1);
     if(id%7===0)localBox(p,.7,h+.45,0,1.7,3.8,1.7,'#a39081');
   }
+}
+
+function drawWeimarBanks(){
+  for(const side of [-1,1]){
+    const x=32+side*4;
+    for(let z=-72;z<72;z+=4){
+      if(Math.abs(z-pz)>90)continue;
+      const toe=t=>x-side*(.48+.17*Math.sin(t*.51+side));
+      surfaceMaterial=5;
+      poly([[x,0,z],[x,0,z+4],[toe(z+4),-.43,z+4],[toe(z),-.43,z]],'#867c59',1);
+      surfaceMaterial=0;
+      if(Math.hypot(x-px,z-pz)>38||weimarRoadZs.some(center=>Math.abs(center-z)<5)||Math.abs(z-railZ)<4)continue;
+      if((z/4+side)%3===0){
+        jewel(toe(z),-.29,z,.37,.22,.52,'#909181',z);
+      }else{
+        for(let i=0;i<5;i++){
+          const base=x+side*.08,offset=z+i*.19,h=.38+.25*Math.sin(i+z);
+          poly([[base,-.04,offset],[base+.065,-.04,offset+.08],[base+side*.16,h,offset+.12]],i%2?'#748948':'#909754');
+        }
+      }
+    }
+  }
+  for(const [cx,cz,rx,rz] of meadowPlots){
+    if(Math.hypot(cx-px,cz-pz)>48)continue;
+    for(let i=0;i<11;i++){
+      const x=cx+Math.sin(i*2.4)*rx*.62,z=cz+Math.cos(i*1.7)*rz*.63;
+      const h=weimarElevation(x,z);
+      if(i%4===0)jewel(x,h+.22,z,.75,.41,.61,'#65834e',i);
+      else for(let j=0;j<3;j++)
+        poly([[x+j*.13,h,z],[x+.11+j*.13,h,z+.05],[x+.09+j*.14,h+.25+j*.055,z+.08]],j%2?'#9ca858':'#698749');
+    }
+  }
+}
+function drawRiverBridge(z){
+  surfaceMaterial=2;
+  for(const x of [28,36])box(x,-.45,z,.68,.59,6,'#938a77');
+  surfaceMaterial=3;
+  box(32,.01,z,8.5,.12,5.8,'#976e4b');
+  for(const side of [-1,1]){
+    const edge=z+side*2.85;
+    box(32,-.24,edge,8.5,.30,.21,'#624c39');
+    for(let i=0;i<=8;i++){
+      const x=28+i;
+      box(x,.13,edge,.12,.87,.12,'#765b42');
+      if(i%2===0)box(x,1.0,edge,.20,.09,.20,'#b19b79');
+    }
+    for(const y of [.48,.91])box(32,y,edge,8.25,.085,.12,'#846747');
+  }
+  surfaceMaterial=0;
+  for(let i=0;i<=16;i++)box(28+i*.5,.13,z,.018,.009,5.65,'#806242');
 }

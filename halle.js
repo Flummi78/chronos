@@ -8,7 +8,7 @@ function hallTime(){
   return hallMotionReduced?0:sceneTime%3600;
 }
 function hallPass(x,z){
-  return Math.hypot(x,z)>3.05&&
+  return Math.hypot(x-1.45,z+2.83)>.88&&Math.hypot(x,z)>3.05&&
     !hallBraziers.some(([u,v])=>Math.hypot(x-u,z-v)<1.02)&&
     !hallPlanters.some(([u,v])=>Math.hypot(x-u,z-v)<1.02)&&
     !hallRewardDisplays().some(({x:u,z:v,progress,won,item})=>
@@ -23,7 +23,7 @@ function hallRing(x,z,y,inner,outer,color,steps=32){
   }
 }
 function portalMist(portal,P){
-  const open=['Die Steinzeit','Römisches Reich','Mittelalter','Weimarer Republik'].includes(portal.n);
+  const open=portal.kind==='world-return'||['Die Steinzeit','Römisches Reich','Mittelalter','Weimarer Republik'].includes(portal.n);
   const c=open?portal.color:'#727a82';
   const base=shade(c,open?.49:.30);
   const half=y=>y<=4.4?1.67:Math.sqrt(Math.max(0,1.67**2-(y-4.4)**2));
@@ -192,6 +192,7 @@ function hallCenterpiece(){
 function drawPortalHall(){
   hallArchitecture();
   hallCenterpiece();
+  sewingBear();
   hallBraziers.forEach(([x,z],i)=>hallBrazier(x,z,i*1.6));
   hallPlanters.forEach(([x,z],i)=>hallGreenery(x,z,i*.67));
   drawHallRewards();
@@ -220,7 +221,8 @@ function hallRewardDisplays(){
   return Object.entries(hallCollection).map(([key,item])=>{
     const portal=portals.find(p=>p.n===eraTitles[key]);
     const [x,z]=hallRewardPortalPosition(portal);
-    return {key,item,x,z,progress:progress[key],won:Boolean(awards[key])};
+    const claimed=hallRewardsClaimed.has(key);
+    return {key,item,x,z,progress:claimed?progress[key]:0,won:claimed};
   });
 }
 
